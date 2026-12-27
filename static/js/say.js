@@ -1,4 +1,6 @@
 (function () {
+  const A = window.MythosApp;
+  if (A) { document.querySelectorAll(".say").forEach(b => b.onclick = () => A.speak(b.dataset.hi, b.dataset.en)); return; }
   const S = window.speechSynthesis, bs = document.querySelectorAll(".say");
   if (!S || !window.SpeechSynthesisUtterance) { bs.forEach(b => b.hidden = true); return; }
   S.getVoices();

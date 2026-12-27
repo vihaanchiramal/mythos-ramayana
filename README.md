@@ -1,13 +1,14 @@
 # MYTHOS: The Ramayana Edition
 
-A set-collection card game about the Ramayana, with a website where you can play it and read the story behind every card. Made by Vihaan as a Class 7 project.
+A set-collection card game about the Ramayana, with a website where you can play it and read the story behind every card. Made by Vihaan.
 
 - Play with 2 to 6 people on one device, or against the computer
 - "Teach me" lesson for a first game
 - 66 characters and vahanas, 18 powers and 4 relics, each with a fuller story
 - Family tree, map of Rama's journey, comparison of different tellings, and a quiz
 - English and Hindi on every page
-- Can be installed as an app and played without internet
+- Can be installed from the browser and played without internet
+- Android app in `android` (see `android/README.md`)
 
 ## Put it online
 

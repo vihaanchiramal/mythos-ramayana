@@ -1,5 +1,9 @@
 /* Makes the site an installable app that also works without internet. */
 (function () {
+  if (window.MythosApp) { // inside the Android app: no internet, so no install box or online form
+    document.querySelectorAll('#app, a[href$="feedback.html"]').forEach((x) => { x.hidden = true; });
+    return;
+  }
   const root = new URL("../", document.currentScript.src);
   if ("serviceWorker" in navigator && /^http/.test(location.protocol)) navigator.serviceWorker.register(new URL("sw.js", root)).catch(() => {});
   const box = document.getElementById("app"), b = document.getElementById("install");

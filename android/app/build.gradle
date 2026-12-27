@@ -1,0 +1,29 @@
+plugins { id "com.android.application" }
+
+def keyFile = System.getenv("MYTHOS_KEYSTORE")
+
+android {
+    namespace "app.mythos.ramayana"
+    compileSdk 36
+    defaultConfig {
+        applicationId "app.mythos.ramayana"   // cannot be changed after the first Play Store upload
+        minSdk 26
+        targetSdk 36
+        versionCode((System.getenv("GITHUB_RUN_NUMBER") ?: "1") as int)
+        versionName "1.0"
+    }
+    // The finished website is the content of the app.
+    sourceSets { main { assets.srcDirs = ["../../dist"] } }
+    if (keyFile) {
+        signingConfigs {
+            release {
+                storeFile file(keyFile)
+                storePassword System.getenv("MYTHOS_KEY_PASSWORD")
+                keyAlias "mythos"
+                keyPassword System.getenv("MYTHOS_KEY_PASSWORD")
+            }
+        }
+    }
+    buildTypes { release { if (keyFile) signingConfig signingConfigs.release } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
