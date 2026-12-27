@@ -1,0 +1,1148 @@
+[
+ {
+  "k": "c",
+  "i": 1,
+  "name": "SHREE RAMA",
+  "title": "THE PRINCE OF AYODHYA",
+  "fam": "Ayodhya",
+  "bio": "Eldest son of King Dasharatha and prince of Ayodhya, Rama accepts fourteen years of forest exile, setting the central events of the Ramayana in motion.",
+  "known": "Upholding his father's promise by accepting exile.",
+  "conn": "Rama is the husband of Sita and brother of Bharata, Lakshmana and Shatrughna. His journey is the central narrative of the epic.",
+  "dyk": "Rama was preparing for his coronation when Kaikeyi invoked the two boons Dasharatha had promised her.",
+  "wh": [
+   943,
+   629
+  ]
+ },
+ {
+  "k": "c",
+  "i": 2,
+  "name": "LAKSHMANA",
+  "title": "THE LOYAL BROTHER",
+  "fam": "Ayodhya",
+  "bio": "Rama's younger brother, Lakshmana willingly accompanies him into exile and remains his close companion through the forest journey and war in Lanka.",
+  "known": "Accompanying Rama into exile.",
+  "conn": "Lakshmana is the son of Sumitra, husband of Urmila and brother of Rama, Bharata and Shatrughna.",
+  "dyk": "Lakshmana's wife is Urmila, daughter of Kushadhwaja and Sita's cousin.",
+  "wh": [
+   943,
+   629
+  ]
+ },
+ {
+  "k": "c",
+  "i": 3,
+  "name": "BHARATA",
+  "title": "THE DEVOTED BROTHER",
+  "fam": "Ayodhya",
+  "bio": "Son of Dasharatha and Kaikeyi, Bharata refuses to accept the throne obtained through Rama's exile and remains devoted to his elder brother.",
+  "known": "Refusing to take the throne in Rama's place.",
+  "conn": "Bharata is Rama's younger brother and the son of Kaikeyi. His refusal to claim the kingdom preserves Rama's rightful place.",
+  "dyk": "Bharata places Rama's sandals on the throne as a symbol of Rama's authority.",
+  "wh": [
+   951,
+   634
+  ]
+ },
+ {
+  "k": "c",
+  "i": 4,
+  "name": "SHATRUGHNA",
+  "title": "THE YOUNGEST PRINCE",
+  "fam": "Ayodhya",
+  "bio": "Youngest son of Dasharatha and Sumitra, Shatrughna is especially close to Bharata and later becomes known for defeating Lavanasura.",
+  "known": "Supporting Bharata during Rama's exile.",
+  "conn": "Shatrughna is brother to Rama, Bharata and Lakshmana. His later campaign against Lavanasura is narrated in Uttara Kanda.",
+  "dyk": "After defeating Lavanasura, Shatrughna establishes his rule at Mathura.",
+  "wh": [
+   929,
+   621
+  ]
+ },
+ {
+  "k": "c",
+  "i": 5,
+  "name": "KAUSHALYA",
+  "title": "THE MOTHER OF RAMA",
+  "fam": "Ayodhya",
+  "bio": "Chief queen of Dasharatha and mother of Rama, Kaushalya experiences the joy of his proposed coronation and the sorrow of his exile.",
+  "known": "Blessing Rama before his departure.",
+  "conn": "Kaushalya is Rama's mother and Dasharatha's senior queen. She is part of the royal family whose life is transformed by the exile.",
+  "dyk": "Rama visits Kaushalya before leaving Ayodhya for the forest.",
+  "wh": [
+   942,
+   628
+  ]
+ },
+ {
+  "k": "c",
+  "i": 6,
+  "name": "KAIKEYI",
+  "title": "THE QUEEN OF AYODHYA",
+  "fam": "Ayodhya",
+  "bio": "One of Dasharatha's queens and mother of Bharata, Kaikeyi invokes two promised boons, demanding Bharata's coronation and Rama's exile.",
+  "known": "Claiming her two promised boons.",
+  "conn": "Kaikeyi is Dasharatha's wife and Bharata's mother. Her decision, influenced by Manthara, sets the exile in motion.",
+  "dyk": "Kaikeyi had once helped Dasharatha in battle; he promised her two boons in gratitude.",
+  "wh": [
+   931,
+   621
+  ]
+ },
+ {
+  "k": "c",
+  "i": 7,
+  "name": "SUMITRA",
+  "title": "MOTHER OF LAKSHMANA AND SHATRUGHNA",
+  "fam": "Ayodhya",
+  "bio": "One of Dasharatha's queens, Sumitra is the mother of Lakshmana and Shatrughna and supports Lakshmana's decision to accompany Rama into exile.",
+  "known": "Raising Lakshmana and Shatrughna.",
+  "conn": "Sumitra is Dasharatha's queen and the mother of the two younger princes. Her counsel supports Lakshmana's loyalty to Rama.",
+  "dyk": "Sumitra's response to Lakshmana's departure shows that she understands his devotion to Rama.",
+  "wh": [
+   932,
+   622
+  ]
+ },
+ {
+  "k": "c",
+  "i": 8,
+  "name": "MANTHARA",
+  "title": "THE INFLUENTIAL ATTENDANT",
+  "fam": "Ayodhya",
+  "bio": "A palace attendant close to Queen Kaikeyi, Manthara persuades her to seek Bharata's coronation and Rama's fourteen-year exile.",
+  "known": "Turning Kaikeyi against Rama's proposed coronation.",
+  "conn": "Manthara is closely associated with Kaikeyi. Her persuasion influences Kaikeyi, who herself chooses to claim the boons.",
+  "dyk": "Kaikeyi initially rejoices when she hears that Rama is to be crowned.",
+  "wh": [
+   937,
+   624
+  ]
+ },
+ {
+  "k": "c",
+  "i": 9,
+  "name": "DASHARATHA",
+  "title": "THE KING OF KOSALA",
+  "fam": "Ayodhya",
+  "bio": "King of Ayodhya and father of Rama, Bharata, Lakshmana and Shatrughna, Dasharatha's promise to Kaikeyi changes the destiny of his kingdom.",
+  "known": "Granting Kaikeyi the two boons he had promised.",
+  "conn": "Dasharatha's principal queens are Kaushalya, Kaikeyi and Sumitra, mothers of Rama, Bharata, and the twins Lakshmana and Shatrughna respectively.",
+  "dyk": "Dasharatha's promise is made after Kaikeyi helps him in battle.",
+  "wh": [
+   931,
+   620
+  ]
+ },
+ {
+  "k": "c",
+  "i": 10,
+  "name": "SUMANTRA",
+  "title": "THE KING'S TRUSTED MINISTER",
+  "fam": "Ayodhya",
+  "bio": "A trusted minister and charioteer of King Dasharatha, Sumantra accompanies Rama, Sita and Lakshmana at the beginning of their forest exile.",
+  "known": "Driving Rama's chariot from Ayodhya.",
+  "conn": "Sumantra serves Dasharatha and the royal family. His return carries news of Rama's departure to the grieving king and queens.",
+  "dyk": "He is among the last members of Ayodhya's court to accompany Rama at the start of the exile.",
+  "wh": [
+   944,
+   629
+  ]
+ },
+ {
+  "k": "c",
+  "i": 11,
+  "name": "SITA MATA",
+  "title": "THE PRINCESS OF MITHILA",
+  "fam": "Mithila",
+  "bio": "Daughter of King Janaka and wife of Rama, Sita accompanies him into exile and faces extraordinary trials after her abduction by Ravana.",
+  "known": "Remaining steadfast during captivity in Lanka.",
+  "conn": "Sita is Rama's wife and the daughter raised by Janaka and Sunayana. Her choices and experiences are central to the epic.",
+  "dyk": "Janaka discovers Sita while ploughing a field and raises her as his daughter.",
+  "wh": [
+   937,
+   624
+  ]
+ },
+ {
+  "k": "c",
+  "i": 12,
+  "name": "URMILA",
+  "title": "THE PRINCESS OF MITHILA",
+  "fam": "Mithila",
+  "bio": "Daughter of Kushadhwaja and wife of Lakshmana, Urmila remains in Ayodhya when her husband accompanies Rama into forest exile.",
+  "known": "Marrying Lakshmana as part of the Mithila marriages.",
+  "conn": "Urmila is Sita's younger sister and Lakshmana's wife. Her role in Valmiki's narrative is brief compared with her prominence in later retellings.",
+  "dyk": "The popular account that Urmila slept for Lakshmana's fourteen years is not narrated in Valmiki's Ramayana.",
+  "wh": [
+   932,
+   621
+  ]
+ },
+ {
+  "k": "c",
+  "i": 13,
+  "name": "JANAKA",
+  "title": "THE WISE KING OF MITHILA",
+  "fam": "Mithila",
+  "bio": "King of Videha and the father who raises Sita, Janaka is renowned for wisdom and spiritual insight. He arranges her marriage through the bow test.",
+  "known": "Raising Sita as his daughter.",
+  "conn": "Janaka is Sita's father and ruler of Videha, whose capital is Mithila. He is also associated with philosophical wisdom.",
+  "dyk": "Janaka is often called Videha, a title associated with his kingdom and spiritual outlook.",
+  "wh": [
+   937,
+   624
+  ]
+ },
+ {
+  "k": "c",
+  "i": 14,
+  "name": "MANDAVI",
+  "title": "Princess of Mithila",
+  "fam": "Mithila",
+  "bio": "A princess of the Mithila royal family, Mandavi marries Bharata, son of King Dasharatha, and becomes part of Ayodhya's royal household.",
+  "known": "Marrying Bharata in the Mithila marriage alliance.",
+  "conn": "Daughter of Kushadhwaja, niece of Janaka, and wife of Bharata; cousin of Sita and sister of Urmila and Shrutakirti.",
+  "dyk": "Mandavi and Bharata are one of the four couples formed in the marriages at Mithila.",
+  "wh": [
+   942,
+   628
+  ]
+ },
+ {
+  "k": "c",
+  "i": 15,
+  "name": "SHRUTAKIRTI",
+  "title": "Princess of Mithila",
+  "fam": "Mithila",
+  "bio": "A princess of Mithila, Shrutakirti marries Shatrughna and becomes connected to the royal family of Ayodhya.",
+  "known": "Marrying Shatrughna as part of the Mithila marriages.",
+  "conn": "Daughter of Kushadhwaja, sister of Mandavi, and wife of Shatrughna; related to Sita and Urmila through the Mithila royal family.",
+  "dyk": "She is paired with Shatrughna in the set of four marriages celebrated at Mithila.",
+  "wh": [
+   943,
+   628
+  ]
+ },
+ {
+  "k": "c",
+  "i": 16,
+  "name": "SUNAYANA",
+  "title": "Queen of Mithila",
+  "fam": "Mithila",
+  "bio": "Sunayana is traditionally remembered as the queen of Mithila and wife of King Janaka, associated with the upbringing of Sita.",
+  "known": "Her place in the royal household of Mithila.",
+  "conn": "Commonly identified as Janaka's queen and Sita's mother; accounts of Sita's birth and parentage vary across traditions.",
+  "dyk": "The name and role of Sita's mother are more prominent in later retellings than in Valmiki's central narrative.",
+  "wh": [
+   943,
+   628
+  ]
+ },
+ {
+  "k": "c",
+  "i": 17,
+  "name": "KUSHADHWAJA",
+  "title": "King of Sankashya",
+  "fam": "Mithila",
+  "bio": "Kushadhwaja is the brother of King Janaka and ruler of Sankashya in the Mithila royal lineage.",
+  "known": "Being the father of Mandavi and Shrutakirti.",
+  "conn": "Janaka's brother and father of Mandavi and Shrutakirti, linking the two royal households through marriage.",
+  "dyk": "His daughters become the wives of the two younger princes of Ayodhya.",
+  "wh": [
+   953,
+   636
+  ]
+ },
+ {
+  "k": "c",
+  "i": 18,
+  "name": "VISHVAMITRA",
+  "title": "THE GREAT SAGE",
+  "fam": "Sages",
+  "bio": "Once a king, Vishvamitra becomes a great sage through intense austerities. He guides Rama and Lakshmana and teaches them powerful disciplines and celestial weapons.",
+  "known": "Taking the princes to protect his sacrifice.",
+  "conn": "Vishvamitra is a mentor to Rama and Lakshmana. His journey from king to sage is a major strand of his own story.",
+  "dyk": "Vishvamitra takes Rama to Mithila, where Rama encounters Sita.",
+  "wh": [
+   931,
+   620
+  ]
+ },
+ {
+  "k": "c",
+  "i": 19,
+  "name": "AGASTYA",
+  "title": "THE GREAT SAGE",
+  "fam": "Sages",
+  "bio": "A revered sage of the southern forests, Agastya welcomes Rama and gives him divine weapons and guidance during the forest exile.",
+  "known": "Giving Rama a divine bow and weapons.",
+  "conn": "Agastya is a respected sage whose counsel and gifts assist Rama before the events leading to Sita's abduction.",
+  "dyk": "Agastya later teaches Rama the Aditya Hridayam before the final battle with Ravana.",
+  "wh": [
+   933,
+   623
+  ]
+ },
+ {
+  "k": "c",
+  "i": 20,
+  "name": "VASHISHTHA",
+  "title": "THE ROYAL GURU",
+  "fam": "Sages",
+  "bio": "The revered priest and preceptor of the Ikshvaku dynasty, Vashishtha guides Dasharatha and advises the royal family during moments of crisis.",
+  "known": "Serving as the royal family’s spiritual guide.",
+  "conn": "Vashishtha is the guru of the royal house and a counterpart to Vishvamitra in several important episodes.",
+  "dyk": "Vashishtha possesses the divine cow Shabala, also known as Nandini in related traditions.",
+  "wh": [
+   931,
+   621
+  ]
+ },
+ {
+  "k": "c",
+  "i": 21,
+  "name": "NARADA",
+  "title": "THE DIVINE SAGE",
+  "fam": "Sages",
+  "bio": "A revered celestial sage and messenger, Narada travels among gods and sages. His conversation with Valmiki introduces the qualities of an ideal person.",
+  "known": "Describing Rama's virtues to Valmiki.",
+  "conn": "Narada is a divine sage whose account prompts Valmiki to compose the story of Rama.",
+  "dyk": "Valmiki asks Narada whether there is a person who embodies all the ideal virtues.",
+  "wh": [
+   923,
+   615
+  ]
+ },
+ {
+  "k": "c",
+  "i": 22,
+  "name": "AHALYA",
+  "title": "THE CURSED SAGE'S WIFE",
+  "fam": "Sages",
+  "bio": "Wife of Sage Gautama, Ahalya is released from a curse when Rama visits Gautama's hermitage during his journey with Vishvamitra.",
+  "known": "Her encounter with Indra and Gautama's curse.",
+  "conn": "Ahalya is the wife of Gautama. Her episode is an important early encounter on Rama's journey to Mithila.",
+  "dyk": "Valmiki does not explicitly describe Ahalya as turned into a stone; that detail is prominent in later retellings.",
+  "wh": [
+   943,
+   629
+  ]
+ },
+ {
+  "k": "c",
+  "i": 23,
+  "name": "ANASUYA",
+  "title": "THE ASCETIC OF CHITRAKUTA",
+  "fam": "Sages",
+  "bio": "Wife of Sage Atri, Anasuya welcomes Sita at her hermitage during the forest journey and speaks with her about devotion and duty.",
+  "known": "Welcoming Sita to the hermitage.",
+  "conn": "Anasuya is the wife of Atri and a respected ascetic. Her meeting with Sita offers a rare exchange between two important women in the epic.",
+  "dyk": "Anasuya's gifts to Sita include garments and ornaments described as imperishable.",
+  "wh": [
+   949,
+   633
+  ]
+ },
+ {
+  "k": "c",
+  "i": 24,
+  "name": "PARASHURAMA",
+  "title": "THE WARRIOR SAGE",
+  "fam": "Sages",
+  "bio": "A formidable warrior sage and son of Jamadagni, Parashurama confronts Rama after the breaking of Shiva's bow at Sita's wedding.",
+  "known": "Challenging Rama to string Vishnu's bow.",
+  "conn": "Parashurama belongs to the Bhargava lineage and is traditionally counted among Vishnu's avatars.",
+  "dyk": "His encounter with Rama takes place after the wedding celebrations in Mithila.",
+  "wh": [
+   932,
+   622
+  ]
+ },
+ {
+  "k": "c",
+  "i": 25,
+  "name": "ATRI",
+  "title": "SAGE",
+  "fam": "Sages",
+  "bio": "A revered sage who lives in a forest hermitage with his wife Anasuya, Atri receives Rama, Sita and Lakshmana during their exile.",
+  "known": "Welcoming Rama and his companions to his hermitage.",
+  "conn": "Atri and Anasuya form one of the respected sage households encountered during Rama's forest journey.",
+  "dyk": "During the visit, Anasuya speaks with Sita and gives her garments and ornaments.",
+  "wh": [
+   939,
+   627
+  ]
+ },
+ {
+  "k": "c",
+  "i": 26,
+  "name": "GAUTAMA",
+  "title": "SAGE",
+  "fam": "Sages",
+  "bio": "Gautama is a revered sage whose hermitage is associated with the episode of Ahalya and her release from a curse through Rama's arrival.",
+  "known": "The episode of Ahalya and the curse connected with Indra.",
+  "conn": "Gautama is the husband of Ahalya. Their story is encountered by Rama during the journey to Mithila.",
+  "dyk": "Valmiki's account does not explicitly say Ahalya was transformed into a stone; that detail is prominent in later retellings.",
+  "wh": [
+   945,
+   630
+  ]
+ },
+ {
+  "k": "c",
+  "i": 27,
+  "name": "VALI",
+  "title": "THE MIGHTY KING",
+  "fam": "Kishkindha",
+  "bio": "The powerful king of Kishkindha, Vali is Sugriva's elder brother and one of the most formidable warriors among the vanaras.",
+  "known": "Fighting Sugriva in their final confrontation.",
+  "conn": "Vali is Sugriva's elder brother, Tara's husband and Angada's father. His death enables Sugriva to regain the throne and ally with Rama.",
+  "dyk": "Before dying, Vali entrusts Angada to Sugriva's care.",
+  "wh": [
+   937,
+   624
+  ]
+ },
+ {
+  "k": "c",
+  "i": 28,
+  "name": "SUGRIVA",
+  "title": "THE KING OF KISHKINDHA",
+  "fam": "Kishkindha",
+  "bio": "Vali's younger brother, Sugriva forms an alliance with Rama to regain his kingdom and help find Sita.",
+  "known": "Making an alliance with Rama.",
+  "conn": "Sugriva is brother of Vali and husband of Ruma. After Vali's death, he becomes king of Kishkindha.",
+  "dyk": "Rama and Sugriva seal their alliance by a pact before the sacred fire.",
+  "wh": [
+   939,
+   627
+  ]
+ },
+ {
+  "k": "c",
+  "i": 29,
+  "name": "HANUMAN",
+  "title": "THE DEVOTED MESSENGER",
+  "fam": "Kishkindha",
+  "bio": "An extraordinary vanara renowned for his strength, intelligence and devotion, Hanuman becomes Rama's trusted ally in the search for Sita.",
+  "known": "Crossing the ocean to reach Lanka.",
+  "conn": "Hanuman is closely associated with Rama and Sugriva. Jambavan's encouragement helps him recognise his own capabilities before the ocean crossing.",
+  "dyk": "In Valmiki's account, Hanuman first approaches Rama and Lakshmana in the guise of an ascetic and impresses Rama with his speech.",
+  "wh": [
+   938,
+   625
+  ]
+ },
+ {
+  "k": "c",
+  "i": 30,
+  "name": "RUMA",
+  "title": "VANARA PRINCESS",
+  "fam": "Kishkindha",
+  "bio": "Ruma is associated with Kishkindha and is identified in the Ramayana tradition as Sugriva's wife.",
+  "known": "Her marriage to Sugriva.",
+  "conn": "Ruma is Sugriva's wife. Vali's taking of Sugriva's wife is central to the grievance that shapes Sugriva's alliance with Rama.",
+  "dyk": "Rama's support for Sugriva is tied to restoring Sugriva's position and addressing Vali's actions.",
+  "wh": [
+   943,
+   629
+  ]
+ },
+ {
+  "k": "c",
+  "i": 31,
+  "name": "ANGADA",
+  "title": "THE YOUNG WARRIOR PRINCE",
+  "fam": "Kishkindha",
+  "bio": "Son of Vali and Tara, Angada joins the search for Sita and later serves as Rama's envoy to Ravana's court.",
+  "known": "Taking part in the southern search party.",
+  "conn": "Angada is Vali and Tara's son and Sugriva's nephew. He becomes an important leader among the vanaras.",
+  "dyk": "In Ravana's court, Angada challenges the assembled Rakshasas to move his firmly planted foot.",
+  "wh": [
+   945,
+   630
+  ]
+ },
+ {
+  "k": "c",
+  "i": 32,
+  "name": "JAMBAVAN",
+  "title": "THE WISE BEAR ELDER",
+  "fam": "Kishkindha",
+  "bio": "An ancient bear leader and respected elder among Rama's allies, Jambavan encourages Hanuman before his leap across the ocean.",
+  "known": "Guiding the search party at the ocean.",
+  "conn": "Jambavan is a respected elder among Rama's allies, valued for his experience and judgement.",
+  "dyk": "Jambavan's reminder helps Hanuman recognise the capabilities needed for the ocean crossing.",
+  "wh": [
+   942,
+   628
+  ]
+ },
+ {
+  "k": "c",
+  "i": 33,
+  "name": "NALA",
+  "title": "THE BRIDGE BUILDER",
+  "fam": "Kishkindha",
+  "bio": "A skilled vanara and son of Vishvakarma, Nala uses his inherited ability to construct the bridge across the ocean for Rama's army.",
+  "known": "Building the bridge to Lanka.",
+  "conn": "Nala is an important member of Sugriva's army. The Sanskrit account identifies him as the son of Vishvakarma and the builder of the bridge.",
+  "dyk": "The bridge-building episode names Nala, not Nila, as the builder.",
+  "wh": [
+   939,
+   627
+  ]
+ },
+ {
+  "k": "c",
+  "i": 34,
+  "name": "NILA",
+  "title": "THE VANARA COMMANDER",
+  "fam": "Kishkindha",
+  "bio": "A prominent vanara warrior in Sugriva's army, Nila fights in Rama's campaign against Lanka and commands forces in the battle.",
+  "known": "Leading vanara forces in battle.",
+  "conn": "Nila is a senior commander among Sugriva's forces and an important ally of Rama.",
+  "dyk": "Nila, rather than Nala, kills Prahasta in the battle for Lanka.",
+  "wh": [
+   937,
+   624
+  ]
+ },
+ {
+  "k": "c",
+  "i": 35,
+  "name": "MAINDA",
+  "title": "VANARA WARRIOR",
+  "fam": "Kishkindha",
+  "bio": "Mainda is one of the vanara warriors who supports Rama's campaign against Ravana in Lanka.",
+  "known": "Fighting as part of the vanara forces in the war.",
+  "conn": "Mainda is associated with Dvivida in the vanara tradition; both are counted among prominent members of Sugriva's forces.",
+  "dyk": "Some later accounts describe Mainda and Dvivida as possessing extraordinary strength and divine associations.",
+  "wh": [
+   943,
+   629
+  ]
+ },
+ {
+  "k": "c",
+  "i": 36,
+  "name": "TARA",
+  "title": "THE WISE QUEEN",
+  "fam": "Kishkindha",
+  "bio": "Queen of Kishkindha and wife of Vali, Tara is known for her foresight and recognises the danger in Vali's decision to fight Sugriva.",
+  "known": "Warning Vali against accepting Sugriva's challenge.",
+  "conn": "Tara is Vali's wife and Angada's mother. After Vali's death, she remains an influential figure in Kishkindha.",
+  "dyk": "Tara reasons that Sugriva would not challenge Vali again without powerful support.",
+  "wh": [
+   939,
+   627
+  ]
+ },
+ {
+  "k": "c",
+  "i": 37,
+  "name": "SUSHENA",
+  "title": "THE VANARA HEALER",
+  "fam": "Kishkindha",
+  "bio": "A respected vanara physician in Rama's allied forces, Sushena assesses Lakshmana after Ravana's weapon fells him and directs Hanuman to fetch the healing herbs.",
+  "known": "Assessing Lakshmana and directing Hanuman to obtain the required herbs.",
+  "conn": "Sushena serves in Sugriva's forces. His medical knowledge supports Rama's army during the war.",
+  "dyk": "In the healing episode, Hanuman brings the life-restoring herbs while Sushena directs their use; the roles should not be conflated.",
+  "wh": [
+   945,
+   630
+  ]
+ },
+ {
+  "k": "c",
+  "i": 38,
+  "name": "DVIVIDA",
+  "title": "VANARA WARRIOR",
+  "fam": "Kishkindha",
+  "bio": "Dvivida is a vanara warrior associated with Sugriva's forces and the campaign against Ravana.",
+  "known": "Taking part in the vanara campaign in Lanka.",
+  "conn": "Dvivida is linked with Mainda in the vanara tradition. Details of their parentage and divine origin vary across retellings.",
+  "dyk": "Some later traditions give Mainda and Dvivida a special divine origin; these details are not uniform across all Ramayana versions.",
+  "wh": [
+   945,
+   630
+  ]
+ },
+ {
+  "k": "c",
+  "i": 39,
+  "name": "RAVANA",
+  "title": "THE KING OF LANKA",
+  "fam": "Lanka",
+  "bio": "The ten-headed ruler of Lanka, Ravana is a formidable warrior and learned scholar whose abduction of Sita brings him into conflict with Rama.",
+  "known": "Abducting Sita and taking her to Lanka.",
+  "conn": "Son of Vishrava and Kaikasi, Ravana is brother to Kumbhakarna and Vibhishana, husband of Mandodari and father of Indrajit.",
+  "dyk": "Vibhishana repeatedly counsels Ravana to return Sita, but Ravana rejects his advice.",
+  "wh": [
+   936,
+   624
+  ]
+ },
+ {
+  "k": "c",
+  "i": 40,
+  "name": "MANDODARI",
+  "title": "THE QUEEN OF LANKA",
+  "fam": "Lanka",
+  "bio": "Ravana's chief queen, Mandodari witnesses the destruction of Lanka's royal family and kingdom following her husband's abduction of Sita.",
+  "known": "Her place as Ravana's chief queen.",
+  "conn": "Mandodari is Ravana's wife and Indrajit's mother. Her grief gives voice to the suffering of Lanka's royal household.",
+  "dyk": "In her lament, Mandodari reflects on Ravana's qualities and the consequences of his actions.",
+  "wh": [
+   937,
+   624
+  ]
+ },
+ {
+  "k": "c",
+  "i": 41,
+  "name": "VIBHISHANA",
+  "title": "THE RIGHTEOUS BROTHER",
+  "fam": "Lanka",
+  "bio": "Ravana's younger brother, Vibhishana leaves Lanka after his advice to return Sita is rejected and seeks refuge with Rama.",
+  "known": "Counselling Ravana to return Sita.",
+  "conn": "Brother of Ravana and Kumbhakarna, Vibhishana becomes an ally of Rama and is crowned king of Lanka after Ravana's defeat.",
+  "dyk": "Vibhishana argues that a messenger should not be killed when Ravana considers punishing Hanuman.",
+  "wh": [
+   931,
+   620
+  ]
+ },
+ {
+  "k": "c",
+  "i": 42,
+  "name": "SHURPANAKHA",
+  "title": "RAVANA'S SISTER",
+  "fam": "Lanka",
+  "bio": "Ravana's sister, Shurpanakha encounters Rama and Lakshmana in the forest. Her confrontation with them triggers a chain of events leading to war.",
+  "known": "Approaching Rama and Lakshmana in the forest.",
+  "conn": "Shurpanakha is sister to Ravana, Kumbhakarna and Vibhishana. After the encounter, she turns to Khara and Dushana for help.",
+  "dyk": "Her complaint to Ravana ultimately leads him to plan Sita's abduction.",
+  "wh": [
+   943,
+   629
+  ]
+ },
+ {
+  "k": "c",
+  "i": 43,
+  "name": "KUMBHAKARNA",
+  "title": "THE SLEEPING GIANT",
+  "fam": "Lanka",
+  "bio": "Ravana's mighty brother, Kumbhakarna is renowned for his enormous size and strength. Awakened during the war, he enters battle for Lanka.",
+  "known": "His immense strength and gigantic form.",
+  "conn": "Kumbhakarna is brother to Ravana and Vibhishana. He questions Ravana's conduct but ultimately fights for Lanka.",
+  "dyk": "Vibhishana tells Rama that Brahma decreed Kumbhakarna would sleep for six months and wake for one day (Yuddha Kanda 6.61.28).",
+  "wh": [
+   932,
+   622
+  ]
+ },
+ {
+  "k": "c",
+  "i": 44,
+  "name": "INDRAJIT (MEGHANADA)",
+  "title": "THE CONQUEROR OF INDRA",
+  "fam": "Lanka",
+  "bio": "Ravana's son, Indrajit is a formidable warrior skilled in celestial weapons and illusion. He becomes one of Rama's greatest adversaries.",
+  "known": "Binding Rama and Lakshmana with serpent weapons.",
+  "conn": "Son of Ravana and Mandodari, Indrajit's defeat is a major turning point in the war.",
+  "dyk": "He earns the name Indrajit after defeating Indra, king of the gods.",
+  "wh": [
+   927,
+   618
+  ]
+ },
+ {
+  "k": "c",
+  "i": 45,
+  "name": "PRAHASTA",
+  "title": "THE CHIEF COMMANDER OF LANKA",
+  "fam": "Lanka",
+  "bio": "Ravana's chief military commander, Prahasta leads a major Rakshasa force against Rama's vanara army during the war in Lanka.",
+  "known": "Commanding Lanka's forces in battle.",
+  "conn": "Prahasta is a senior military leader in Ravana's court and one of Lanka's principal warriors.",
+  "dyk": "Prahasta is killed by Nila, who strikes him with a massive rock.",
+  "wh": [
+   939,
+   627
+  ]
+ },
+ {
+  "k": "c",
+  "i": 46,
+  "name": "TRIJATA",
+  "title": "THE BEARER OF HOPE",
+  "fam": "Lanka",
+  "bio": "A rakshasi in Lanka, Trijata shows compassion towards Sita and offers reassurance during her captivity in Ashoka Vatika.",
+  "known": "Describing a dream that foretells Rama's victory.",
+  "conn": "Trijata's compassion makes her an unusual source of support for Sita within Ravana's kingdom.",
+  "dyk": "Her dream depicts Ravana's defeat and Rama's triumph.",
+  "wh": [
+   927,
+   617
+  ]
+ },
+ {
+  "k": "c",
+  "i": 47,
+  "name": "SARAMA",
+  "title": "SITA'S FRIEND IN LANKA",
+  "fam": "Lanka",
+  "bio": "A rakshasi in Lanka, Sarama befriends Sita and secretly helps her understand Ravana's plans during her captivity.",
+  "known": "Comforting Sita during her captivity.",
+  "conn": "Sarama's friendship gives Sita access to information from within Lanka and helps sustain her hope.",
+  "dyk": "She exposes the deception behind the illusory display of Rama's severed head.",
+  "wh": [
+   935,
+   624
+  ]
+ },
+ {
+  "k": "c",
+  "i": 48,
+  "name": "TATAKA",
+  "title": "THE FOREST YAKSHI",
+  "fam": "Forest Dwellers",
+  "bio": "A powerful Yakshi who terrorises the forest near Siddhashrama, Tataka becomes the first major adversary Rama is asked to defeat by Vishvamitra.",
+  "known": "Attacking sages and disrupting their rites.",
+  "conn": "Tataka is the mother of Maricha. Her episode tests Rama's readiness to use force against a dangerous adversary.",
+  "dyk": "Vishvamitra explains Tataka's history before asking Rama to confront her.",
+  "wh": [
+   930,
+   620
+  ]
+ },
+ {
+  "k": "c",
+  "i": 49,
+  "name": "KHARA",
+  "title": "THE LORD OF JANASTHANA",
+  "fam": "Forest Dwellers",
+  "bio": "A powerful Rakshasa chief ruling Janasthana, Khara leads an army against Rama after his sister Shurpanakha is disfigured.",
+  "known": "Commanding the Janasthana Rakshasas.",
+  "conn": "Khara is associated with Dushana and his sister Shurpanakha. His defeat intensifies Ravana's hostility towards Rama.",
+  "dyk": "Rama defeats Khara and his forces in the battle of Janasthana.",
+  "wh": [
+   937,
+   624
+  ]
+ },
+ {
+  "k": "c",
+  "i": 50,
+  "name": "DUSHANA",
+  "title": "THE RAKSHASA COMMANDER",
+  "fam": "Forest Dwellers",
+  "bio": "A leading Rakshasa commander under Khara, Dushana joins the attack on Rama at Janasthana after Shurpanakha seeks revenge.",
+  "known": "Commanding Rakshasa forces against Rama.",
+  "conn": "Dushana serves alongside Khara. His defeat forms part of Rama's destruction of the Janasthana forces.",
+  "dyk": "Dushana is slain before Khara's final confrontation with Rama.",
+  "wh": [
+   932,
+   622
+  ]
+ },
+ {
+  "k": "c",
+  "i": 51,
+  "name": "MARICHA",
+  "title": "THE GOLDEN DEER",
+  "fam": "Forest Dwellers",
+  "bio": "A Rakshasa and son of Tataka, Maricha is drawn into Ravana's plot to abduct Sita through deception.",
+  "known": "Disguising himself as a golden deer.",
+  "conn": "Maricha is Tataka's son. Though he fears Rama, Ravana compels him to assist in the abduction plot.",
+  "dyk": "Maricha warns Ravana that provoking Rama will bring disaster, but eventually obeys.",
+  "wh": [
+   937,
+   624
+  ]
+ },
+ {
+  "k": "c",
+  "i": 52,
+  "name": "KABANDHA",
+  "title": "THE CURSED FOREST BEING",
+  "fam": "Forest Dwellers",
+  "bio": "A fearsome being with an enormous body and long arms, Kabandha attacks Rama and Lakshmana before they release him from his curse.",
+  "known": "Seizing travellers with his long arms.",
+  "conn": "Kabandha's advice redirects Rama's search for Sita towards Kishkindha and the alliance with Sugriva.",
+  "dyk": "After his release, Kabandha regains a celestial form and offers Rama guidance.",
+  "wh": [
+   939,
+   627
+  ]
+ },
+ {
+  "k": "c",
+  "i": 53,
+  "name": "VIRADHA",
+  "title": "RAKSHASA OF THE FOREST",
+  "fam": "Forest Dwellers",
+  "bio": "Viradha is a fearsome rakshasa encountered by Rama, Sita and Lakshmana in the forest during their exile.",
+  "known": "Attacking the trio during their forest journey.",
+  "conn": "Viradha is one of the dangerous beings encountered in the Dandaka forest, early in Rama's years of exile.",
+  "dyk": "After his defeat, Viradha's account reveals a former identity and a curse that explains his present condition.",
+  "wh": [
+   949,
+   633
+  ]
+ },
+ {
+  "k": "c",
+  "i": 54,
+  "name": "JATAYU",
+  "title": "THE BRAVE DEFENDER",
+  "fam": "Forest Helpers",
+  "bio": "A mighty vulture and friend of King Dasharatha, Jatayu confronts Ravana while he is carrying Sita away.",
+  "known": "Fighting Ravana in an attempt to rescue Sita.",
+  "conn": "Jatayu is a friend of Dasharatha and the younger brother of Sampati. His account gives Rama vital information about Sita's abduction.",
+  "dyk": "Although mortally wounded, Jatayu survives long enough to speak with Rama.",
+  "wh": [
+   945,
+   631
+  ]
+ },
+ {
+  "k": "c",
+  "i": 55,
+  "name": "SHABARI",
+  "title": "THE DEVOTED ASCETIC",
+  "fam": "Forest Helpers",
+  "bio": "An elderly ascetic at Sage Matanga's hermitage, Shabari welcomes Rama during his forest journey and directs him towards the Pampa region.",
+  "known": "Awaiting Rama in accordance with her teacher's guidance.",
+  "conn": "Shabari is associated with Sage Matanga and his hermitage. Her encounter with Rama is a significant episode in his search for Sita.",
+  "dyk": "Valmiki describes Shabari's spiritual departure after Rama's visit; the tasted-berries story belongs to later devotional retellings.",
+  "wh": [
+   931,
+   621
+  ]
+ },
+ {
+  "k": "c",
+  "i": 56,
+  "name": "GUHA",
+  "title": "THE FRIEND OF RAMA",
+  "fam": "Forest Helpers",
+  "bio": "Chief of the Nishadas at Shringaverapura, Guha welcomes Rama during his exile and helps him cross the Ganga.",
+  "known": "Offering hospitality to Rama and his companions.",
+  "conn": "Guha becomes a devoted friend of Rama despite their different kingdoms and social positions.",
+  "dyk": "Guha is deeply distressed when Rama leaves his territory to continue into the forest.",
+  "wh": [
+   943,
+   629
+  ]
+ },
+ {
+  "k": "c",
+  "i": 57,
+  "name": "SAMPATI",
+  "title": "THE VULTURE WHO SAW LANKA",
+  "fam": "Forest Helpers",
+  "bio": "An aged vulture and elder brother of Jatayu, Sampati encounters the southern search party and reveals that Sita is in Lanka.",
+  "known": "Identifying Lanka as Sita's location.",
+  "conn": "His revelation gives Hanuman and the southern search party a direction for their search.",
+  "dyk": "Sampati's wings are restored in the course of the episode in which he helps the search party.",
+  "wh": [
+   939,
+   627
+  ]
+ },
+ {
+  "k": "c",
+  "i": 58,
+  "name": "LAVA",
+  "title": "THE SON OF RAMA AND SITA",
+  "fam": "Legacy",
+  "bio": "One of the twin sons of Rama and Sita, Lava grows up in Valmiki's hermitage and learns the Ramayana with his brother Kusha.",
+  "known": "Learning and singing the Ramayana.",
+  "conn": "Lava is the son of Rama and Sita, twin brother of Kusha and student of Valmiki.",
+  "dyk": "The twins' recitation allows Rama to hear the story of his own life.",
+  "wh": [
+   931,
+   620
+  ]
+ },
+ {
+  "k": "c",
+  "i": 59,
+  "name": "KUSHA",
+  "title": "THE SON OF RAMA AND SITA",
+  "fam": "Legacy",
+  "bio": "One of the twin sons of Rama and Sita, Kusha is raised in Valmiki's hermitage, where he learns the Ramayana with Lava.",
+  "known": "Learning and singing the Ramayana.",
+  "conn": "Kusha is the son of Rama and Sita, twin brother of Lava and student of Valmiki.",
+  "dyk": "Valmiki teaches the twins to perform the Ramayana in song.",
+  "wh": [
+   931,
+   620
+  ]
+ },
+ {
+  "k": "c",
+  "i": 60,
+  "name": "VALMIKI",
+  "title": "THE FIRST POET",
+  "fam": "Legacy",
+  "bio": "The revered sage traditionally regarded as the composer of the Ramayana, Valmiki gives poetic form to the story of Rama and his life.",
+  "known": "Composing the Ramayana.",
+  "conn": "Valmiki becomes the teacher and protector of Sita and her twin sons in Uttara Kanda.",
+  "dyk": "The twins recite the Ramayana before Rama, who hears his own story sung.",
+  "wh": [
+   937,
+   624
+  ]
+ },
+ {
+  "k": "c",
+  "i": 61,
+  "name": "PUSHPAKA VIMANA",
+  "title": "THE CELESTIAL FLYING VEHICLE",
+  "fam": "Vahanas",
+  "bio": "A magnificent flying vehicle first associated with Kubera and later possessed by Ravana. After Ravana's defeat, Rama travels in it with Sita and his companions on the return journey to Ayodhya.",
+  "known": "Carrying Rama and his companions from Lanka towards Ayodhya.",
+  "conn": "Pushpaka is a celebrated celestial vehicle in the Ramayana and is central to the return journey after the war.",
+  "dyk": "The vehicle is described as travelling through the sky.",
+  "wh": [
+   990,
+   661
+  ]
+ },
+ {
+  "k": "c",
+  "i": 62,
+  "name": "AIRAVATA",
+  "title": "INDRA'S DIVINE ELEPHANT",
+  "fam": "Vahanas",
+  "bio": "Airavata is the great celestial elephant associated with Indra, king of the Devas. He is one of the best-known divine vahanas in Hindu tradition.",
+  "known": "Serving as the mount of Indra.",
+  "conn": "Airavata is closely associated with Indra and the celestial realm.",
+  "dyk": "Tradition describes Airavata as emerging during the churning of the ocean of milk.",
+  "wh": [
+   987,
+   658
+  ]
+ },
+ {
+  "k": "c",
+  "i": 63,
+  "name": "GARUDA",
+  "title": "THE DIVINE EAGLE",
+  "fam": "Vahanas",
+  "bio": "Garuda is the mighty divine bird and the Y traditional mount of Lord Vishnu. He is renowned for his speed, strength and enmity with the serpents.",
+  "known": "Serving as Vishnu's vahana.",
+  "conn": "Garuda is closely associated with Vishnu and appears throughout Hindu epic and Puranic traditions.",
+  "dyk": "Garuda is often depicted with wings, a powerful human-like body and an eagle-like face.",
+  "wh": [
+   943,
+   629
+  ]
+ },
+ {
+  "k": "c",
+  "i": 64,
+  "name": "INDRA'S CHARIOT",
+  "title": "THE CHARIOT DRIVEN BY MATALI",
+  "fam": "Vahanas",
+  "bio": "During Rama's final battle with Ravana, Indra sends his celestial chariot to assist Rama. Matali, Indra's charioteer, drives it into the battlefield.",
+  "known": "Being sent by Indra to aid Rama in the battle against Ravana.",
+  "conn": "Matali serves as Indra's charioteer and advises Rama during the battle.",
+  "dyk": "Indra's intervention provides Rama with a celestial chariot for the final combat.",
+  "wh": [
+   922,
+   614
+  ]
+ },
+ {
+  "k": "c",
+  "i": 65,
+  "name": "RAVANA'S WAR CHARIOT",
+  "title": "THE KING'S BATTLE CHARIOT",
+  "fam": "Vahanas",
+  "bio": "Ravana is depicted as a powerful chariot-borne warrior during the war in Lanka. His royal war chariot represents the military might of Lanka's king.",
+  "known": "Carrying Ravana into battle against Rama.",
+  "conn": "Ravana's chariot belongs to the war episodes in which he confronts Rama.",
+  "dyk": "This is a descriptive card title; no separate proper name is assigned to the chariot.",
+  "wh": [
+   934,
+   623
+  ]
+ },
+ {
+  "k": "c",
+  "i": 66,
+  "name": "MEGHANAD'S WAR CHARIOT",
+  "title": "THE CHARIOT OF MEGHANADA",
+  "fam": "Vahanas",
+  "bio": "Indrajit, also known as Meghanada, is one of Lanka's foremost warriors. His battlefield appearances are associated with chariots and celestial weapons.",
+  "known": "Fighting Rama's forces as Lanka's formidable prince and commander.",
+  "conn": "Indrajit is the son of Ravana and Mandodari and one of Lanka's principal warriors.",
+  "dyk": "This is a descriptive card title; no separate proper name is assigned to the chariot.",
+  "wh": [
+   923,
+   615
+  ]
+ },
+ {
+  "k": "p",
+  "i": 1,
+  "wh": [
+   929,
+   619
+  ]
+ },
+ {
+  "k": "p",
+  "i": 2,
+  "wh": [
+   938,
+   626
+  ]
+ },
+ {
+  "k": "p",
+  "i": 3,
+  "wh": [
+   936,
+   623
+  ]
+ },
+ {
+  "k": "p",
+  "i": 4,
+  "wh": [
+   926,
+   616
+  ]
+ },
+ {
+  "k": "p",
+  "i": 5,
+  "wh": [
+   930,
+   620
+  ]
+ },
+ {
+  "k": "p",
+  "i": 6,
+  "wh": [
+   946,
+   631
+  ]
+ },
+ {
+  "k": "p",
+  "i": 7
+ },
+ {
+  "k": "p",
+  "i": 8
+ },
+ {
+  "k": "p",
+  "i": 9
+ },
+ {
+  "k": "p",
+  "i": 10,
+  "wh": [
+   931,
+   621
+  ]
+ },
+ {
+  "k": "p",
+  "i": 11,
+  "wh": [
+   933,
+   621
+  ]
+ },
+ {
+  "k": "p",
+  "i": 12,
+  "wh": [
+   936,
+   623
+  ]
+ },
+ {
+  "k": "p",
+  "i": 13,
+  "wh": [
+   943,
+   629
+  ]
+ },
+ {
+  "k": "p",
+  "i": 14,
+  "wh": [
+   941,
+   626
+  ]
+ },
+ {
+  "k": "p",
+  "i": 15,
+  "wh": [
+   941,
+   626
+  ]
+ },
+ {
+  "k": "p",
+  "i": 16,
+  "wh": [
+   941,
+   627
+  ]
+ },
+ {
+  "k": "p",
+  "i": 17,
+  "wh": [
+   941,
+   627
+  ]
+ },
+ {
+  "k": "w",
+  "i": 1,
+  "wh": [
+   940,
+   627
+  ]
+ },
+ {
+  "k": "w",
+  "i": 2,
+  "wh": [
+   941,
+   627
+  ]
+ },
+ {
+  "k": "w",
+  "i": 3,
+  "wh": [
+   940,
+   627
+  ]
+ },
+ {
+  "k": "w",
+  "i": 4,
+  "wh": [
+   941,
+   627
+  ]
+ }
+]
