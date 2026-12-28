@@ -2,7 +2,6 @@
   const D = MYTHOS_DATA, { Game } = Mythos, root = document.getElementById("game"), FAM = Object.fromEntries(D.families.map(f => [f.id, f]));
   const fast = /[?&]fast/.test(location.search);
   const el = (t, p, ...k) => { const x = Object.assign(document.createElement(t), p || {}); x.append(...k.filter(y => y != null)); return x; };
-  const wait = ms => new Promise(r => setTimeout(r, fast ? 0 : ms));
   let teach = null, g, view = null, act = null, logs, dlg, run = 0;
 
   // ---------- card faces ----------
@@ -36,31 +35,99 @@
   const why = (p, c) => teach && c.slug !== teach.steps[teach.i][0] ? tt`In this lesson, play the glowing card first.` : g.why(p, c);
 
   // ---------- table ----------
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { /* private window: play on without saving */ } } };
+  const PACE = { slow: 1.7, normal: 1, quick: .45 };
+  let pace = PACE[store.get("mythos-pace")] ? store.get("mythos-pace") : "normal", skip = null;
+  let last = null, note = "", hide = null, shine = null, recent = [], known = {}, shown = new Set();
+  const never = new Promise(() => {});
+  function wait(ms) { const my = run; return new Promise(r => { const go = () => { clearTimeout(t); if (skip === go) skip = null; if (my === run) r(); }; const t = setTimeout(go, fast ? 0 : ms * PACE[pace]); skip = go; }); }
+  const rect = q => { const e = typeof q === "string" ? root.querySelector(q) : q; return e ? e.getBoundingClientRect() : null; };
+  const at = id => rect(`[data-id="${id}"]`), seat = p => rect(`[data-p="${p.i}"] .backs`) || rect(".hand") || rect(`[data-p="${p.i}"]`);
+  const back = () => el("div", { className: "back" });
+  async function fly(x, a, b, ms) { // slides a card from one place to another
+    if (fast || calm || !a || !b || !b.width) return; const my = run, w = 116; // drawn at one size, then scaled, so it stays readable
+    x.classList.add("fly"); x.style.width = w + "px"; document.body.append(x); const h = x.offsetHeight;
+    const pose = r => `translate(${r.left + r.width / 2 - w / 2}px,${r.top + r.height / 2 - h / 2}px) scale(${Math.min(1.25, Math.max(.3, Math.min(r.width, 150) / w))})`;
+    const an = x.animate([{ transform: pose(a) }, { transform: pose(b) }], { duration: ms * PACE[pace], easing: "cubic-bezier(.3,.7,.3,1)" });
+    try { await an.finished; } catch (e) { /* skipped */ } x.remove(); if (my !== run) await never;
+  }
+  function thumb(c) { const t = el("i", { className: "thumb" + (c.kind === "relic" ? " relic" : "") + (c.id === hide ? " away" : ""), title: c.name }); t.dataset.id = c.id; t.style.setProperty("--c", c.color); t.style.backgroundImage = `url("${D.base}img/s/${c.slug}.webp")`; return t; }
   function circles(p) {
-    const b = el("div", { className: "circ" }); const fs = D.families.filter(f => p.circles[f.id] && g.size(p, f.id));
+    const b = el("div", { className: "circ" }), fs = D.families.filter(f => p.circles[f.id] && g.size(p, f.id));
     if (!fs.length) b.append(el("span", { className: "empty", textContent: tt`No characters laid yet` }));
-    fs.forEach(f => { const n = Math.min(g.size(p, f.id), f.need), ok = g.done(p, f.id); const x = el("button", { type: "button", className: ok ? "done" : "", textContent: f.name }, el("em", { textContent: ok ? tt`complete` : tt`${n} of ${f.need}` })); x.style.setProperty("--c", f.color); x.onclick = () => showCircle(p, f); b.append(x); });
+    fs.forEach(f => {
+      const o = p.circles[f.id], cs = o.chars.concat(o.relic || []), ok = g.done(p, f.id), gaps = Math.max(0, f.need - cs.length);
+      const x = el("button", { type: "button", className: "stack" + (ok ? " done" : "") + (shine && shine.p === p && shine.f === f.id ? " shine" : ""), onclick: () => showCircle(p, f) },
+        el("span", { className: "row" }, ...cs.map(thumb), ...Array.from({ length: gaps }, () => el("i", { className: "thumb gap" }))), el("span", { className: "fam", textContent: f.name }));
+      x.setAttribute("aria-label", `${f.name}: ${ok ? tt`complete` : tt`${cs.length} of ${f.need}`}. ${cs.map(c => c.name).join(", ")}`); x.style.setProperty("--c", f.color); b.append(x);
+    });
     return b;
   }
   const showCircle = (p, f) => { const o = p.circles[f.id]; const k = el("div", { className: "picks" }, ...o.chars.concat(o.relic || []).map(c => card(c, "div"))); open((d, done) => d.append(el("h2", { textContent: tt`${p.name}: ${f.name}` }), k, btn(tt`Close`, () => done(), true)), true); };
-  function tags(p) { const t = []; if (p.safe) t.push(tt`Protected by Jatayu`); if (p.next.noChar || p.now.noChar) t.push(tt`Cannot play characters`); if (p.next.one || p.now.one) t.push(tt`Only 1 play, no relics`); return t.length ? el("div", { className: "tag", textContent: t.join(", ") }) : null; }
-  function draw() {
-    const step = teach && act ? teach.steps[teach.i] : null; const cur = g.players[g.cur], me = view || (humans().length === 1 ? humans()[0] : null);
-    const foes = el("div", { className: "foes" }, ...g.players.filter(p => p !== me).map(p => el("div", { className: "foe" + (p === cur ? " turn" : "") }, el("div", { className: "who" }, el("b", { textContent: p.name }), el("span", { textContent: tt`${p.hand.length} in hand, ${g.score(p)} of 3 circles` })), circles(p), tags(p))));
-    const top = g.discard[g.discard.length - 1];
-    const dp = el("button", { type: "button", className: "pile", onclick: () => open((d, done) => d.append(el("h2", { textContent: tt`Discard pile` }), g.discard.length ? el("div", { className: "picks" }, ...g.discard.slice().reverse().map(c => card(c, "div"))) : el("p", { textContent: tt`Nothing has been discarded yet.` }), btn(tt`Close`, () => done(), true)), true) }, el("b", { textContent: g.discard.length }), el("span", { textContent: top ? tt`discarded. Top: ${top.name}` : tt`discarded` }));
-    const lg = el("div", { className: "log", tabIndex: 0 }, ...logs.slice(-60).map(t => el("p", { textContent: t }))); lg.setAttribute("aria-live", "polite"); lg.setAttribute("aria-label", tt`What has happened`);
-    const mid = el("div", { className: "mid" }, el("div", { className: "piles" }, el("div", { className: "pile" }, el("b", { textContent: g.deck.length }), el("span", { textContent: tt`to draw` })), dp), lg);
-    const parts = [foes, mid]; if (step) { const k = el("div", { className: "coach" }, el("b", { textContent: tt`Step ${teach.i + 1} of ${teach.steps.length}` }), el("p", { textContent: step[1] })); k.setAttribute("aria-live", "polite"); parts.push(k); }
-    if (me) {
-      const my = act && act.p === me;
-      const st = el("div", { className: "status" }, el("p", { textContent: my ? tt`${me.name}, you can play ${act.left} more card${act.left > 1 ? "s" : ""}. Choose one from your hand.` : g.over ? tt`${g.over.name} won in ${g.round} rounds.` : tt`${cur.name} is playing.` }));
-      if (my && !teach) st.append(btn(tt`End my turn`, () => { const a = act; act = null; a.res(null); }, true));
-      parts.push(el("div", { className: "mine" + (me === cur ? " turn" : "") }, el("div", { className: "who" }, el("b", { textContent: me.name }), el("span", { textContent: tt`${g.score(me)} of 3 circles complete` })), circles(me), tags(me)), st,
-        el("div", { className: "hand" }, ...me.hand.slice().sort((a, b) => (a.kind + (a.family || "") + a.name).localeCompare(b.kind + (b.family || "") + b.name)).map(c => { const x = card(c), w = my ? why(me, c) : ""; if (my && w) x.classList.add("no"); if (step && c.slug === step[0]) x.classList.add("glow"); x.onclick = () => inspect(me, c); return x; })));
-    }
-    root.replaceChildren(...parts); lg.scrollTop = lg.scrollHeight;
+  const showCards = (t, cs, none) => open((d, done) => d.append(el("h2", { textContent: t }), cs.length ? el("div", { className: "picks" }, ...cs.map(c => card(c, "div"))) : el("p", { textContent: none }), btn(tt`Close`, () => done(), true)), true);
+  const showLog = () => open((d, done) => { const l = logBox(); d.append(el("h2", { textContent: tt`What has happened` }), l, btn(tt`Close`, () => done(), true)); requestAnimationFrame(() => l.scrollTop = l.scrollHeight); }, true);
+  const logBox = () => el("div", { className: "log", tabIndex: 0 }, ...logs.slice(-80).map(t => el("p", { textContent: t })));
+  async function menu() {
+    const r = await open((d, done) => {
+      const sp = el("div", { className: "speeds" }, ...[["slow", tt`Slow`], ["normal", tt`Normal`], ["quick", tt`Quick`]].map(([k, t]) => { const x = btn(t, () => { pace = k; store.set("mythos-pace", k); sp.querySelectorAll("button").forEach(y => y.setAttribute("aria-pressed", y === x)); }, true); x.setAttribute("aria-pressed", k === pace); return x; }));
+      const lang = document.querySelector(".lang");
+      d.append(el("h2", { textContent: tt`Menu` }), el("h3", { textContent: tt`Speed of the cards` }), sp, el("div", { className: "opts" }, el("a", { className: "btn quiet", href: "rules.html", target: "_blank", rel: "noopener", textContent: tt`Read the rules (opens a new tab)` }), lang && !teach ? el("a", { className: "btn quiet", href: lang.href, textContent: tt`Continue in ${lang.textContent.trim()}` }) : null, btn(teach ? tt`Leave the lesson` : tt`Leave the game (it is saved)`, () => done(1), true)), btn(tt`Go back`, () => done()));
+    }, true);
+    if (r) setup();
   }
+  function tags(p) { const t = []; if (p.safe) t.push(tt`Protected by Jatayu`); if (p.next.noChar || p.now.noChar) t.push(tt`Cannot play characters`); if (p.next.one || p.now.one) t.push(tt`Only 1 play, no relics`); return t.length ? el("div", { className: "tag", textContent: t.join(", ") }) : null; }
+  const said = l => l.t ? tt`${l.p.name} played ${l.c.name} on ${l.t.name}.` : tt`${l.p.name} played ${l.c.name}.`;
+  function draw() {
+    if (!g) return;
+    const slid = root.querySelector(".hand") ? root.querySelector(".hand").scrollLeft : 0;
+    const step = teach && act ? teach.steps[teach.i] : null, cur = g.players[g.cur], me = view || (humans().length === 1 ? humans()[0] : null);
+    const bar = el("div", { className: "bar" }, el("a", { href: "index.html", className: "logo", textContent: "MYTHOS" }), el("span", { textContent: teach ? tt`Lesson` : tt`Round ${g.round}` }), btn(tt`History`, showLog, true), btn(tt`Menu`, menu, true));
+    const foes = el("div", { className: "foes" + (g.players.length - (me ? 1 : 0) > 2 ? " many" : "") }, ...g.players.filter(p => p !== me).map(p => { const x = el("div", { className: "foe" + (p === cur ? " turn" : "") }, el("div", { className: "who" }, el("b", { textContent: p.name }), el("span", { className: "backs" }, ...p.hand.slice(0, 9).map(() => el("i"))), el("span", { textContent: tt`${p.hand.length} in hand, ${g.score(p)} of 3 circles` })), circles(p), tags(p)); x.dataset.p = p.i; return x; }));
+    const top = g.discard[g.discard.length - 1];
+    const deck = el("div", { className: "pile deck" }, back(), el("span", { textContent: tt`${g.deck.length} to draw` }));
+    const disc = el("button", { type: "button", className: "pile disc", onclick: () => showCards(tt`Discard pile`, g.discard.slice().reverse(), tt`Nothing has been discarded yet.`) }, top ? thumb(top) : el("i", { className: "thumb gap" }), el("span", { textContent: tt`${g.discard.length} discarded` }));
+    const spot = el("div", { className: "spot" }, last ? card(last.c, "div") : el("p", { textContent: tt`The last card played will appear here.` }));
+    const news = el("p", { className: "news", textContent: note }); news.setAttribute("aria-live", "polite");
+    const mid = el("div", { className: "mid" }, el("div", { className: "centre", onclick: e => { if (skip && !e.target.closest("button")) skip(); } }, el("p", { className: "cap", textContent: last ? said(last) : "" }), deck, spot, disc, news));
+    const lg = el("div", { className: "side" });
+    if (recent.length && act) lg.append(el("h3", { textContent: tt`Played since your last turn` }), el("div", { className: "recent" }, ...recent.slice(-10).map(r => { const x = el("button", { type: "button", onclick: () => showCards(said(r), [r.c]) }, thumb(Object.assign({}, r.c, { id: "r" })), el("span", { textContent: r.p.name })); x.setAttribute("aria-label", said(r)); return x; })));
+    const lb = logBox(); lb.setAttribute("aria-label", tt`What has happened`); lg.append(lb); mid.append(lg);
+    const parts = [bar, foes, mid];
+    if (step) { const k = el("div", { className: "coach" }, el("b", { textContent: tt`Step ${teach.i + 1} of ${teach.steps.length}` }), el("p", { textContent: step[1] })); k.setAttribute("aria-live", "polite"); parts.push(k); }
+    if (me) {
+      const my = act && act.p === me, mine = el("div", { className: "mine" + (me === cur ? " turn" : "") }, el("div", { className: "who" }, el("b", { textContent: me.name }), el("span", { textContent: tt`${g.score(me)} of 3 circles complete` })), circles(me), tags(me)); mine.dataset.p = me.i;
+      const st = el("div", { className: "status" }, el("p", { textContent: my ? tt`Your turn! Tap a card to play it. Plays left: ${act.left}.` : g.over ? tt`${g.over.name} won in ${g.round} rounds.` : tt`${cur.name} is playing.` }));
+      if (my && !teach) st.append(btn(tt`End my turn`, () => { const a = act; act = null; a.res(null); }, true));
+      const fresh = known[me.i], hand = el("div", { className: "hand" }, ...me.hand.slice().sort((a, b) => (a.kind + (a.family || "") + a.name).localeCompare(b.kind + (b.family || "") + b.name)).map(c => {
+        const x = card(c), w = my ? why(me, c) : ""; x.dataset.id = c.id; if (my && w) x.classList.add("no"); if (step && c.slug === step[0]) x.classList.add("glow");
+        if (fresh && !fresh.has(c.id)) { x.append(el("em", { className: "new", textContent: tt`new` })); if (!shown.has(c.id)) { shown.add(c.id); x.classList.add("deal"); } }
+        x.onclick = () => inspect(me, c); return x;
+      }));
+      parts.push(mine, el("div", { className: "dock" }, st, hand));
+    } else parts.push(el("div", { className: "dock" }, el("div", { className: "wait" }, el("p", { textContent: tt`${cur.name} is playing.` }))));
+    root.replaceChildren(...parts); lb.scrollTop = lb.scrollHeight;
+    const h = root.querySelector(".hand"), glow = h && h.querySelector(".glow"); if (h) { h.scrollLeft = slid; if (glow) h.scrollLeft = glow.offsetLeft - h.offsetLeft - 60; }
+  }
+  const look = p => { const e = root.querySelector(`[data-p="${p.i}"]`); if (e && !fast) e.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" }); return e; };
+
+  // ---------- saving ----------
+  const pc = c => [c.id, c.slug, c.locked || 0], pl = l => l && { c: pc(l.c), p: l.p.i, t: l.t ? l.t.i : -1 };
+  function save(left) {
+    if (teach || !g) return;
+    store.set("mythos-game", JSON.stringify({ v: 1, lang: document.documentElement.lang, left, turn: g.turn, round: g.round, first: g.first, cur: g.cur, deck: g.deck.map(pc), discard: g.discard.map(pc), logs: logs.slice(-60), last: pl(last), recent: recent.slice(-10).map(pl),
+      players: g.players.map(p => ({ name: p.name, ai: p.ai, hand: p.hand.map(pc), next: p.next, now: p.now, safe: p.safe, circles: Object.fromEntries(Object.entries(p.circles).map(([f, o]) => [f, { chars: o.chars.map(pc), relic: o.relic ? pc(o.relic) : null }])) })) }));
+  }
+  function saved() {
+    try {
+      const s = JSON.parse(store.get("mythos-game")); if (!s || s.v !== 1) return null;
+      const by = Object.fromEntries(D.cards.map(c => [c.slug, c])), un = a => { if (!by[a[1]]) throw Error("card"); return Object.assign({}, by[a[1]], { id: a[0] }, a[2] ? { locked: a[2] } : {}); };
+      const x = new Game(s.players, D); Object.assign(x, { turn: s.turn, round: s.round, first: s.first, cur: s.cur, deck: s.deck.map(un), discard: s.discard.map(un), resume: s.left });
+      x.players.forEach((p, i) => { const q = s.players[i]; Object.assign(p, { hand: q.hand.map(un), next: q.next, now: q.now, safe: q.safe, circles: Object.fromEntries(Object.entries(q.circles).map(([f, o]) => [f, { chars: o.chars.map(un), relic: o.relic ? un(o.relic) : null }])) }); });
+      const ul = l => l && { c: un(l.c), p: x.players[l.p], t: x.players[l.t] };
+      return { game: x, last: ul(s.last), recent: s.recent.map(ul), logs: s.lang === document.documentElement.lang ? s.logs : [] };
+    } catch (e) { return null; }
+  }
+
   async function inspect(p, c) {
     const my = act && act.p === p, w = my ? why(p, c) : "";
     const r = await open((d, done) => { const t = el("div", {}, el("h2", { textContent: c.name }), el("p", { textContent: c.kind === "char" ? tt`${c.title}. Known for: ${c.known}` : c.rule }));
@@ -79,7 +146,7 @@
     if (r.t === "react") {
       if (humans().length < 2 && !r.options.length) return null;
       await passTo(p, tt`${r.attacker.name} played ${r.card.name} against ${p.name}.`);
-      const v = await open((d, done) => d.append(el("h2", { textContent: tt`${r.attacker.name} played ${r.card.name} against you` }), el("p", { textContent: r.card.rule }), el("div", { className: "opts" }, teach ? el("p", { className: "coach", textContent: tt`You are under attack! Varunastra is a Reactive card, so you can use it now, even though it is not your turn.` }) : null, ...r.options.map(c => btn(tt`Use ${c.name}`, () => done({ id: c.id }))), teach ? null : btn(r.options.length ? tt`Let it happen` : tt`Continue (you have no Reactive card)`, () => done({ id: null }), true))));
+      const v = await open((d, done) => d.append(el("h2", { textContent: tt`${r.attacker.name} played ${r.card.name} against you` }), el("div", { className: "duel" }, card(r.card, "div"), el("p", { textContent: r.card.rule })), el("div", { className: "opts" }, teach ? el("p", { className: "coach", textContent: tt`You are under attack! Varunastra is a Reactive card, so you can use it now, even though it is not your turn.` }) : null, ...r.options.map(c => btn(tt`Use ${c.name}`, () => done({ id: c.id }))), teach ? null : btn(r.options.length ? tt`Let it happen` : tt`Continue (you have no Reactive card)`, () => done({ id: null }), true))));
       await giveBack(back); return v.id;
     }
     if (view !== p) await passTo(p);
@@ -88,6 +155,7 @@
     else if (r.t === "family") out = await open((d, done) => d.append(el("h2", { textContent: tt`Where should ${r.card.name} go?` }), el("div", { className: "opts" }, ...r.options.map(f => btn(tt`${FAM[f].name} (${g.size(p, f)} of ${FAM[f].need})`, () => done(f)))), btn(tt`Go back`, () => done(null), true)), true);
     else out = await open((d, done) => {
       const sel = new Set(), ok = btn(tt`Confirm`, () => done([...sel])); ok.disabled = true;
+      if (r.options.length === 1 && r.max === 1) requestAnimationFrame(() => pk.firstChild.click()); // nothing to choose between
       const pk = el("div", { className: "picks" }, ...r.options.map(c => { const x = card(c); x.setAttribute("aria-pressed", "false"); x.onclick = () => { if (sel.has(c.id)) { sel.delete(c.id); x.setAttribute("aria-pressed", "false"); } else { if (sel.size >= r.max) { if (r.max > 1) return; sel.clear(); pk.querySelectorAll("[aria-pressed=true]").forEach(y => y.setAttribute("aria-pressed", "false")); } sel.add(c.id); x.setAttribute("aria-pressed", "true"); } ok.disabled = sel.size < r.min; ok.textContent = r.max > 1 ? tt`Confirm (${sel.size} chosen)` : tt`Confirm`; }; return x; }));
       const a = el("p", { className: "acts" }, ok); if (r.cancel) a.append(btn(tt`Go back`, () => done(null), true)); d.append(el("h2", { textContent: r.title }), pk, a); }, r.cancel);
     await giveBack(back); return out;
@@ -95,31 +163,56 @@
   async function giveBack(p) { const c = g.players[g.cur]; if (humans().length > 1 && view !== p) { if (!c.ai && p === c) await passTo(c); else { view = null; draw(); } } }
   async function event(e) {
     if (e.type === "log") { logs.push(e.text); return; }
-    if (e.type === "turn" && humans().length > 1 && e.player.ai) view = null;
-    if (teach && e.type === "played" && !e.player.ai) teach.i++;
-    draw();
-    if ((e.type === "turn" || e.type === "played") && e.player.ai) await wait(e.type === "turn" ? 700 : 1100);
-    if (e.type === "win" && teach) { act = null; draw(); const r = await open((d, done) => d.append(el("h2", { textContent: tt`You won your first game!` }), el("p", { textContent: tt`You have laid characters, used a Divine Relic, stopped an attack, made one of your own and completed 3 Story Circles. One more rule for real games: if you end your turn with more than 7 cards, discard down to 7.` }), el("p", { className: "acts" }, btn(tt`Play a real game`, () => done(1)), btn(tt`Do the lesson again`, () => done(2), true)))); teach = null; r === 1 ? setup() : lesson(); return; }
-    if (e.type === "win") { act = null; const r = await open((d, done) => d.append(el("h2", { textContent: tt`${e.player.name} wins!` }), el("p", { textContent: tt`Three Story Circles completed in ${g.round} rounds: ${D.families.filter(f => g.done(e.player, f.id)).map(f => f.name).join(", ")}.` }), el("div", { className: "picks" }, ...D.families.filter(f => g.done(e.player, f.id)).flatMap(f => e.player.circles[f.id].chars.slice(0, 1)).map(c => card(c, "div"))), el("p", { className: "acts" }, btn(tt`Play again`, () => done(1)), btn(tt`Look at the table`, () => done(), true)), el("p", {}, el("a", { href: "feedback.html", textContent: tt`Tell us what you thought of the game` }))), true); if (r) setup(); else root.append(el("p", { className: "acts" }, btn(tt`Play again`, setup))); }
+    const p = e.player, slow = p.ai ? 1 : .55;
+    if (e.type === "turn") {
+      if (humans().length > 1 && p.ai) view = null;
+      note = p.ai ? tt`${p.name}'s turn` : ""; save(e.left); draw(); look(p); if (p.ai) await wait(650); return;
+    }
+    if (e.type === "end") { if (!p.ai) { recent = []; } known[p.i] = new Set(p.hand.map(c => c.id)); note = ""; draw(); return; }
+    if (e.type === "power") {
+      const a = at(e.card.id) || seat(p); last = { c: e.card, p, t: e.target }; if (p !== view) recent.push(last); note = ""; look(e.target || p); draw();
+      const s = root.querySelector(".spot"), x = s.firstChild; if (!fast && !calm) x.style.visibility = "hidden"; await fly(card(e.card, "div"), a, rect(s), 420); x.style.visibility = "";
+      if (e.target) { const v = root.querySelector(`[data-p="${e.target.i}"]`); if (v) v.classList.add("aim"); } await wait(1300 * slow); return;
+    }
+    if (e.type === "lay") {
+      const a = p.ai ? null : at(e.card.id); last = { c: e.card, p }; if (p !== view) recent.push(last); note = ""; hide = fast ? null : e.card.id; draw(); look(p);
+      if (p.ai) { root.querySelector(".spot").classList.add("pop"); await wait(800); }
+      const slot = root.querySelector(`.circ [data-id="${e.card.id}"]`); hide = null; await fly(card(e.card, "div"), a || rect(".spot"), rect(slot), 480); draw(); if (p.ai) await wait(250); return;
+    }
+    if (e.type === "lose") {
+      const src = e.cards.map(c => at(c.id) || seat(p)), names = e.cards.map(c => c.name).join(", "), solo = humans().length === 1, sees = e.how !== "steal" || (solo && (!p.ai || !e.by.ai));
+      note = e.how === "steal" ? (sees ? (p.ai ? tt`You stole ${names} from ${p.name}.` : tt`${e.by.name} stole ${names} from you.`) : tt`${e.by.name} stole a card from ${p.name}.`) : e.how === "blown" ? tt`${names} was blown out of ${p.name}'s circle.` : tt`${p.name} discarded ${names}.`;
+      draw(); const v = look(p); if (v) v.classList.add("hit"); const to = e.how === "steal" ? seat(e.by) : rect(".disc .thumb");
+      await Promise.all(e.cards.map((c, i) => fly(sees ? card(c, "div") : back(), src[i], to, 650))); await wait(1100 * (e.how === "limit" ? .5 : 1)); return;
+    }
+    if (e.type === "cancel") { last = { c: e.by, p }; if (p !== view) recent.push(last); note = e.took ? tt`${p.name} used Pratiharataram and took ${e.card.name}.` : tt`${p.name} used ${e.by.name} and cancelled ${e.card.name}.`; draw(); root.querySelector(".spot").classList.add("pop"); await wait(1500); return; }
+    if (e.type === "circle") { shine = { p, f: e.family }; note = tt`${p.name} completed the ${FAM[e.family].name} circle!`; draw(); look(p); await wait(1100); shine = null; return; }
+    if (e.type === "played") { if (teach && !p.ai) teach.i++; save(e.left); draw(); return; }
+    act = null; store.set("mythos-game", teach ? store.get("mythos-game") : null); draw();
+    if (e.type === "win" && teach) { const r = await open((d, done) => d.append(el("h2", { textContent: tt`You won your first game!` }), el("p", { textContent: tt`You have laid characters, used a Divine Relic, stopped an attack, made one of your own and completed 3 Story Circles. One more rule for real games: if you end your turn with more than 7 cards, discard down to 7.` }), el("p", { className: "acts" }, btn(tt`Play a real game`, () => done(1)), btn(tt`Do the lesson again`, () => done(2), true)))); teach = null; r === 1 ? setup() : lesson(); return; }
+    if (e.type === "win") { const r = await open((d, done) => d.append(el("h2", { textContent: tt`${e.player.name} wins!` }), el("p", { textContent: tt`Three Story Circles completed in ${g.round} rounds: ${D.families.filter(f => g.done(e.player, f.id)).map(f => f.name).join(", ")}.` }), el("div", { className: "picks" }, ...D.families.filter(f => g.done(e.player, f.id)).flatMap(f => e.player.circles[f.id].chars.slice(0, 1)).map(c => card(c, "div"))), el("p", { className: "acts" }, btn(tt`Play again`, () => done(1)), btn(tt`Look at the table`, () => done(), true)), el("p", {}, el("a", { href: "feedback.html", textContent: tt`Tell us what you thought of the game` }))), true); if (r) setup(); else root.append(el("p", { className: "acts" }, btn(tt`Play again`, setup))); }
   }
 
   // ---------- set up ----------
   let seats = [{ name: tt`Player ${1}`, ai: false }, { name: tt`Hermit`, ai: true }, { name: tt`Archer`, ai: true }, { name: tt`Charioteer`, ai: true }, { name: tt`Poet`, ai: true }, { name: tt`Minister`, ai: true }], n = 2;
+  const hold = my => ({ ask: (p, r) => my === run ? ask(p, r) : never, event: e => my === run ? event(e) : never }); // a game that was left stops here
+  function start(game, l, old) {
+    g = game; window.mythosGame = g; logs = l; act = null; last = old ? old.last : null; note = ""; hide = shine = null; recent = old ? old.recent : []; known = {}; shown = new Set(); const h = humans(); view = h.length === 1 ? h[0] : null;
+    g.players.forEach(p => known[p.i] = new Set(p.hand.map(c => c.id))); document.body.classList.add("ingame"); draw(); scrollTo(0, 0); g.run(hold(++run));
+  }
   function setup() {
-    g = null; teach = null; onbeforeunload = null;
+    run++; g = null; teach = null; document.body.classList.remove("ingame");
+    const old = saved(), keep = old && el("div", { className: "resume" }, el("div", {}, el("b", { textContent: tt`You have a game in progress` }), el("p", { textContent: `${tt`Round ${old.game.round}`}: ${old.game.players.map(p => p.name).join(", ")}` })), btn(tt`Continue`, () => start(old.game, old.logs, old)));
     const nums = el("div", { className: "num" }, ...[2, 3, 4, 5, 6].map(k => { const b = el("button", { type: "button", textContent: k, className: k === n ? "on" : "", onclick: () => { n = k; setup(); } }); b.setAttribute("aria-label", tt`${k} players`); b.setAttribute("aria-pressed", k === n); return b; }));
     const list = seats.slice(0, n).map((s, i) => { const nm = el("input", { value: s.name, maxLength: 14, oninput: e => s.name = e.target.value }); nm.setAttribute("aria-label", tt`Name of player ${i + 1}`); const ty = el("select", { onchange: e => s.ai = e.target.value === "c" }, el("option", { value: "p", textContent: tt`Person` }), el("option", { value: "c", textContent: tt`Computer` })); ty.value = s.ai ? "c" : "p"; ty.setAttribute("aria-label", tt`Player ${i + 1} is a`); return el("div", { className: "seat" }, nm, ty); });
-    root.replaceChildren(el("div", { className: "setup" }, el("h1", { textContent: tt`Set up a game` }), el("p", { className: "lead", textContent: tt`Play against the computer, or share this device with friends. When more than one person plays, the game hides each hand between turns.` }), el("h2", { textContent: tt`How many players?` }), nums, ...list, el("p", { className: "acts" }, btn(tt`Deal the cards`, begin), btn(tt`Teach me to play`, lesson, true), el("a", { className: "btn quiet", href: "rules.html", textContent: tt`Read the rules first` }))));
+    root.replaceChildren(el("div", { className: "setup" }, keep, el("h1", { textContent: tt`Set up a game` }), el("p", { className: "lead", textContent: tt`Play against the computer, or share this device with friends. When more than one person plays, the game hides each hand between turns.` }), el("h2", { textContent: tt`How many players?` }), nums, ...list, el("p", { className: "acts" }, btn(tt`Deal the cards`, begin), btn(tt`Teach me to play`, lesson, true), el("a", { className: "btn quiet", href: "rules.html", textContent: tt`Read the rules first` }))));
   }
   function begin() {
     const used = {}; const ps = seats.slice(0, n).map((s, i) => { let nm = s.name.trim() || tt`Player ${i + 1}`; if (used[nm]) nm += " " + (i + 1); used[nm] = 1; return { name: nm, ai: s.ai }; });
-    logs = []; act = null; view = null; g = new Game(ps, D); window.mythosGame = g; const h = humans(); if (h.length === 1) view = h[0];
-    onbeforeunload = e => { if (g && !g.over) e.preventDefault(); };
-    draw(); scrollTo(0, 0); g.run({ ask, event });
+    start(new Game(ps, D), []);
   }
   function lesson() {
-    logs = []; act = null; onbeforeunload = null;
-    g = new Game([{ name: tt`Learner`, ai: false }, { name: tt`Hermit`, ai: true }], D); window.mythosGame = g; view = g.players[0]; g.first = g.cur = 0;
+    const g = new Game([{ name: tt`Learner`, ai: false }, { name: tt`Hermit`, ai: true }], D); g.first = g.cur = 0;
     const pool = g.deck.concat(...g.players.map(p => p.hand)), get = s => pool.splice(pool.findIndex(c => c.slug === s), 1)[0];
     g.players[0].hand = ["shree-rama", "lakshmana", "akshaya-tunira", "varunastra", "shabari"].map(get);
     g.players[1].hand = ["agneyastra", "ravana", "kumbhakarna", "sugriva", "mandavi"].map(get);
@@ -128,14 +221,14 @@
     const plan = ["agneyastra", "ravana", "kumbhakarna", "sugriva", "mandavi", null], ask0 = g.ask.bind(g);
     g.ask = (p, r) => { if (p.ai && r.t === "play") { const c = p.hand.find(x => x.slug === plan[0]); plan.shift(); return Promise.resolve(c ? c.id : null); } return ask0(p, r); };
     teach = { i: 0, steps: [
-      ["shree-rama", tt`Welcome! These are your cards. You start with 5 and draw 2 at the start of every turn. Shree Rama belongs to the Ayodhya family, which needs 3 cards. Choose him and play him. Because you go first, you may play only 1 card this turn.`],
+      ["shree-rama", tt`Welcome! These are your cards. You start with 5 and draw 2 at the start of every turn. Shree Rama belongs to the Ayodhya family, which needs 3 cards. Tap him, then play him. Because you go first, you may play only 1 card this turn.`],
       ["lakshmana", tt`Well blocked. From now on you may play 2 cards in a turn. Lakshmana is also from Ayodhya, so lay him beside Rama.`],
       ["akshaya-tunira", tt`Ayodhya now has 2 of 3 cards. A Divine Relic can take the place of one missing character. Play Akshaya Tunira to finish the family.`],
       ["vayavyastra", tt`Your first Story Circle is complete, and no card can break it. But Hermit has 2 of 3 Lanka cards! Use Vayavyastra to blow one of them away.`],
       ["shabari", tt`Good. Now start a new family. Forest Helpers needs only 2 cards. Lay Shabari.`],
       ["jatayu", tt`Jatayu is a Forest Helper too. Lay him to complete your second circle.`],
       ["rama-setu", tt`One more circle to win. You are holding Lava and Valmiki, and Legacy needs only 2 cards. Rama Setu lays 2 characters at once. Play it and choose them both.`]] };
-    draw(); scrollTo(0, 0); g.run({ ask, event });
+    start(g, []);
   }
   /[?&]teach/.test(location.search) ? lesson() : setup();
 })();

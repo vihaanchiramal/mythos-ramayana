@@ -47,6 +47,7 @@ python3 build.py
 node tests/simulate.js        # thousands of automatic games
 pip install playwright && playwright install chromium
 python3 tests/test_site.py    # lesson, Hindi games, links, form, layout
+python3 tests/test_play.py    # saving, leaving and continuing a game
 python3 tests/test_app.py     # app install check and offline pages
 ```
 

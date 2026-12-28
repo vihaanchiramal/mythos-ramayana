@@ -40,6 +40,7 @@ public class MainActivity extends Activity {
         web = new WebView(this);
         web.setBackgroundColor(Color.BLACK);
         web.getSettings().setJavaScriptEnabled(true);
+        web.getSettings().setDomStorageEnabled(true); // keeps an unfinished game on the phone
         web.getSettings().setAllowFileAccess(false);
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new Files());

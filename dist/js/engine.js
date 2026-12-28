@@ -10,7 +10,7 @@ class Game {
   constructor(players, data, rng) {
     this.rng = rng || Math.random; this.data = data; this.fam = {};
     data.families.forEach(f => this.fam[f.id] = f);
-    this.deck = []; this.discard = []; this.over = null; this.round = 1; this.turn = 0;
+    this.deck = []; this.discard = []; this.over = null; this.round = 1; this.turn = 0; this.resume = null; // resume: plays left in a saved turn
     let id = 0;
     const add = (c, n) => { for (let i = 0; i < n; i++) this.deck.push(Object.assign({ id: id++ }, c)); };
     data.cards.forEach(c => add(c, c.copies));
@@ -65,7 +65,8 @@ class Game {
   boon(p) { return this.discard.filter(c => c.kind === "power" && !REACT.has(c.slug) && !RECOVER.has(c.slug) && !this.why(p, Object.assign({}, c, { locked: -1 }))); }
   ask(p, req) { return p.ai ? Promise.resolve(AI.answer(this, p, req)) : this.io.ask(p, req); }
   lay(p, c, f) { const o = p.circles[f] || (p.circles[f] = { chars: [], relic: null }); if (c.kind === "relic") o.relic = c; else o.chars.push(c); }
-  check(p, f, before) { if (!before && this.done(p, f)) this.say(tt`${p.name} completed the ${this.fam[f].name} circle!`); }
+  async check(p, f, before) { if (!before && this.done(p, f)) { this.say(tt`${p.name} completed the ${this.fam[f].name} circle!`); await this.io.event({ type: "circle", player: p, family: f }); } }
+  lost(v, cards, how, by) { return cards.length ? this.io.event({ type: "lose", player: v, cards, how, by }) : null; }
   // Gives the victim a chance to cancel. Returns true if the attack was stopped.
   async react(v, a, card, ctx, removal) {
     const opts = v.hand.filter(c => c.slug === "varunastra" || (removal && c.slug === "pratiharataram"));
@@ -75,6 +76,7 @@ class Game {
     const r = this.take(v.hand, id); this.discard.push(r);
     if (r.slug === "pratiharataram" && !ctx.taken) { ctx.taken = true; v.hand.push(card); this.say(tt`${v.name} used Pratiharataram and took ${card.name}.`); }
     else this.say(tt`${v.name} used ${r.name} and cancelled ${card.name}.`);
+    await this.io.event({ type: "cancel", player: v, by: r, card, attacker: a, took: r.slug === "pratiharataram" && v.hand.includes(card) });
     return true;
   }
   drop(v, f, id) { const c = this.take(v.circles[f].chars, id); this.discard.push(c); return c; }
@@ -83,11 +85,11 @@ class Game {
   // Plays a card. Returns false if the player changed their mind before committing.
   async play(p, c, from) {
     const src = from || p.hand;
-    if (c.kind === "char") { const b = this.done(p, c.family); this.take(src, c.id); this.lay(p, c, c.family); this.say(tt`${p.name} played ${c.name} (${this.fam[c.family].name}).`); this.check(p, c.family, b); return true; }
+    if (c.kind === "char") { const b = this.done(p, c.family); this.take(src, c.id); this.lay(p, c, c.family); this.say(tt`${p.name} played ${c.name} (${this.fam[c.family].name}).`); await this.io.event({ type: "lay", player: p, card: c, family: c.family }); await this.check(p, c.family, b); return true; }
     if (c.kind === "relic") {
       const fs = this.relicFamilies(p, c); const f = fs.length === 1 ? fs[0] : await this.ask(p, { t: "family", card: c, options: fs });
       if (!f) return false;
-      this.take(src, c.id); this.lay(p, c, f); this.say(tt`${p.name} used ${c.name} in ${this.fam[f].name}.`); this.check(p, f, false); return true;
+      this.take(src, c.id); this.lay(p, c, f); this.say(tt`${p.name} used ${c.name} in ${this.fam[f].name}.`); await this.io.event({ type: "lay", player: p, card: c, family: f }); await this.check(p, f, false); return true;
     }
     const ctx = {}, s = c.slug; let t = null, pick = null;
     const need = { agneyastra: q => q.hand.length, brahmastra: q => q.hand.length, vajra: q => q.hand.length, vayavyastra: q => this.exposed(q).length, "sages-curse-on-hanuman": q => this.exposed(q).length, "gautamas-curse-on-indra": () => 1, "gautamas-curse-on-ahalya": () => 1 }[s];
@@ -102,16 +104,16 @@ class Game {
     if (s === "rama-setu") { setu = await this.ask(p, { t: "cards", options: this.laying(p), title: tt`Choose up to 2 characters to lay`, min: 1, max: 2, cancel: true, purpose: "lay" }); if (!setu || !setu.length) return false; }
 
     this.take(src, c.id);
-    this.io.event({ type: "power", player: p, card: c, target: t });
     this.say(t ? tt`${p.name} played ${c.name} on ${t.name}.` : tt`${p.name} played ${c.name}.`);
+    await this.io.event({ type: "power", player: p, card: c, target: t });
     switch (s) {
-      case "agneyastra": if (!await this.react(t, p, c, ctx, true)) { const n = Math.min(2, t.hand.length), lost = []; for (let i = 0; i < n; i++) { const x = t.hand.splice(Math.floor(this.rng() * t.hand.length), 1)[0]; this.discard.push(x); lost.push(x.name); } if (lost.length) this.say(tt`${t.name} discarded ${lost.join(", ")}.`); } break;
-      case "brahmastra": if (!await this.react(t, p, c, ctx, true)) { const o = t.hand.filter(x => x.kind === "char"); if (!o.length) this.say(tt`${t.name} has no Character Cards to discard.`); else { const id = await this.pickOne(t, o, tt`Choose a Character Card to discard`, { purpose: "lose" }); const x = this.take(t.hand, id); this.discard.push(x); this.say(tt`${t.name} discarded ${x.name}.`); } } break;
-      case "vajra": if (!await this.react(t, p, c, ctx, true) && t.hand.length) { p.hand.push(t.hand.splice(Math.floor(this.rng() * t.hand.length), 1)[0]); this.say(tt`${p.name} stole a card from ${t.name}.`); } break;
-      case "vayavyastra": if (!await this.react(t, p, c, ctx, true)) { const f = Object.keys(t.circles).find(k => t.circles[k].chars.some(x => x.id === pick)); this.say(tt`${this.drop(t, f, pick).name} was blown out of ${t.name}'s circle.`); } break;
-      case "sages-curse-on-hanuman": if (!await this.react(t, p, c, ctx, true)) { const o = this.exposed(t).flatMap(f => t.circles[f].chars); const id = await this.pickOne(t, o, tt`Choose a character to discard from your circles`, { purpose: "losetable" }); const f = Object.keys(t.circles).find(k => t.circles[k].chars.some(x => x.id === id)); this.say(tt`${t.name} discarded ${this.drop(t, f, id).name}.`); } break;
+      case "agneyastra": if (!await this.react(t, p, c, ctx, true)) { const n = Math.min(2, t.hand.length), lost = []; for (let i = 0; i < n; i++) { const x = t.hand.splice(Math.floor(this.rng() * t.hand.length), 1)[0]; this.discard.push(x); lost.push(x); } if (lost.length) this.say(tt`${t.name} discarded ${lost.map(x => x.name).join(", ")}.`); await this.lost(t, lost, "hand", p); } break;
+      case "brahmastra": if (!await this.react(t, p, c, ctx, true)) { const o = t.hand.filter(x => x.kind === "char"); if (!o.length) this.say(tt`${t.name} has no Character Cards to discard.`); else { const id = await this.pickOne(t, o, tt`Choose a Character Card to discard`, { purpose: "lose" }); const x = this.take(t.hand, id); this.discard.push(x); this.say(tt`${t.name} discarded ${x.name}.`); await this.lost(t, [x], "hand", p); } } break;
+      case "vajra": if (!await this.react(t, p, c, ctx, true) && t.hand.length) { const x = t.hand.splice(Math.floor(this.rng() * t.hand.length), 1)[0]; p.hand.push(x); this.say(tt`${p.name} stole a card from ${t.name}.`); await this.lost(t, [x], "steal", p); } break;
+      case "vayavyastra": if (!await this.react(t, p, c, ctx, true)) { const f = Object.keys(t.circles).find(k => t.circles[k].chars.some(x => x.id === pick)); const x = this.drop(t, f, pick); this.say(tt`${x.name} was blown out of ${t.name}'s circle.`); await this.lost(t, [x], "blown", p); } break;
+      case "sages-curse-on-hanuman": if (!await this.react(t, p, c, ctx, true)) { const o = this.exposed(t).flatMap(f => t.circles[f].chars); const id = await this.pickOne(t, o, tt`Choose a character to discard from your circles`, { purpose: "losetable" }); const f = Object.keys(t.circles).find(k => t.circles[k].chars.some(x => x.id === id)); const x = this.drop(t, f, id); this.say(tt`${t.name} discarded ${x.name}.`); await this.lost(t, [x], "table", p); } break;
       case "the-burning-of-lanka":
-        for (let k = 1; k < this.players.length; k++) { const v = this.players[(p.i + k) % this.players.length]; if (!v.hand.length) continue; if (await this.react(v, p, c, ctx, true)) continue; if (!v.hand.length) continue; const id = await this.pickOne(v, v.hand.slice(), tt`Choose a card to discard`, { purpose: "lose" }); const x = this.take(v.hand, id); this.discard.push(x); this.say(tt`${v.name} discarded ${x.name}.`); } break;
+        for (let k = 1; k < this.players.length; k++) { const v = this.players[(p.i + k) % this.players.length]; if (!v.hand.length) continue; if (await this.react(v, p, c, ctx, true)) continue; if (!v.hand.length) continue; const id = await this.pickOne(v, v.hand.slice(), tt`Choose a card to discard`, { purpose: "lose" }); const x = this.take(v.hand, id); this.discard.push(x); this.say(tt`${v.name} discarded ${x.name}.`); await this.lost(v, [x], "hand", p); } break;
       case "gautamas-curse-on-indra": if (!await this.react(t, p, c, ctx, false)) { t.next.one = t.next.noRelic = true; this.draw(p, 1); this.say(tt`${t.name} may play only 1 card next turn, and no Divine Relics.`); } break;
       case "gautamas-curse-on-ahalya": if (!await this.react(t, p, c, ctx, false)) { t.next.noChar = true; this.draw(p, 1); this.say(tt`${t.name} cannot play Character Cards next turn.`); } break;
       case "jatayus-last-stand": p.safe = true; this.draw(p, 1); this.say(tt`${p.name}'s Story Circles are protected.`); break;
@@ -126,12 +128,11 @@ class Game {
   }
   async run(io, maxTurns) {
     this.io = io;
-    this.say(tt`${this.players[this.first].name} goes first and may play only 1 card this turn.`);
-    for (this.turn = 1; !maxTurns || this.turn <= maxTurns; this.turn++) {
+    if (this.resume == null) { this.turn = 1; this.say(tt`${this.players[this.first].name} goes first and may play only 1 card this turn.`); }
+    for (; !maxTurns || this.turn <= maxTurns; this.turn++) {
       const p = this.players[this.cur]; this.round = Math.floor((this.turn - 1) / this.players.length) + 1;
-      p.safe = false; p.now = p.next; p.next = {};
-      this.draw(p, 2);
-      let left = this.turn === 1 || p.now.one ? 1 : 2;
+      let left = this.resume; this.resume = null;
+      if (left == null) { p.safe = false; p.now = p.next; p.next = {}; this.draw(p, 2); left = this.turn === 1 || p.now.one ? 1 : 2; }
       await io.event({ type: "turn", player: p, left });
       while (left > 0) {
         const id = await this.ask(p, { t: "play", left });
@@ -146,7 +147,7 @@ class Game {
       if (p.hand.length > HAND_LIMIT) {
         const n = p.hand.length - HAND_LIMIT;
         const ids = await this.ask(p, { t: "cards", options: p.hand.slice(), title: tt`Discard ${n} card${n > 1 ? "s" : ""} to get down to 7`, min: n, max: n, purpose: "lose" });
-        ids.forEach(i => this.discard.push(this.take(p.hand, i))); this.say(tt`${p.name} discarded ${n} extra card${n > 1 ? "s" : ""}.`);
+        const x = ids.map(i => this.take(p.hand, i)); this.discard.push(...x); this.say(tt`${p.name} discarded ${n} extra card${n > 1 ? "s" : ""}.`); await this.lost(p, x, "limit", p);
       }
       p.now = {}; await io.event({ type: "end", player: p });
       this.cur = (this.cur + 1) % this.players.length;

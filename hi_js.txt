@@ -64,7 +64,6 @@ discarded|फेंके हुए
 What has happened|अब तक क्या हुआ
 to draw|लेने के लिए
 Step {} of {}|{1} में से चरण {0}
-{}, you can play {} more card{}. Choose one from your hand.|{0}, आपकी बची हुई चालें: {1}। अपने हाथ से एक पत्ता चुनें।
 {} won in {} rounds.|{0} ने {1} दौर में जीत हासिल की।
 {} is playing.|{0} की बारी चल रही है।
 End my turn|मेरी बारी समाप्त
@@ -116,7 +115,7 @@ Deal the cards|पत्ते बाँटें
 Teach me to play|मुझे खेलना सिखाएँ
 Read the rules first|पहले नियम पढ़ें
 Learner|शिष्य
-Welcome! These are your cards. You start with 5 and draw 2 at the start of every turn. Shree Rama belongs to the Ayodhya family, which needs 3 cards. Choose him and play him. Because you go first, you may play only 1 card this turn.|स्वागत है! ये आपके पत्ते हैं। शुरू में 5 मिलते हैं और हर बारी के आरंभ में 2 और। श्रीराम अयोध्या परिवार के हैं, जिसके लिए 3 पत्ते चाहिए। उन्हें चुनकर बिछाएँ। पहली बारी आपकी है, इसलिए अभी केवल 1 पत्ता चलेगा।
+Welcome! These are your cards. You start with 5 and draw 2 at the start of every turn. Shree Rama belongs to the Ayodhya family, which needs 3 cards. Tap him, then play him. Because you go first, you may play only 1 card this turn.|स्वागत है! ये आपके पत्ते हैं। शुरू में 5 मिलते हैं और हर बारी के आरंभ में 2 और। श्रीराम अयोध्या परिवार के हैं, जिसके लिए 3 पत्ते चाहिए। उन्हें चुनकर बिछाएँ। पहली बारी आपकी है, इसलिए अभी केवल 1 पत्ता चलेगा।
 Well blocked. From now on you may play 2 cards in a turn. Lakshmana is also from Ayodhya, so lay him beside Rama.|बहुत अच्छा बचाव। अब आप हर बारी में 2 पत्ते चला सकते हैं। लक्ष्मण भी अयोध्या के हैं, उन्हें राम के साथ बिछाएँ।
 Ayodhya now has 2 of 3 cards. A Divine Relic can take the place of one missing character. Play Akshaya Tunira to finish the family.|अयोध्या के 3 में से 2 पत्ते हो गए। दिव्य वस्तु एक अनुपस्थित पात्र की जगह ले सकती है। परिवार पूरा करने के लिए अक्षय तूणीर चलाएँ।
 Your first Story Circle is complete, and no card can break it. But Hermit has 2 of 3 Lanka cards! Use Vayavyastra to blow one of them away.|आपका पहला कथा-चक्र पूरा हुआ, और अब इसे कोई नहीं तोड़ सकता। पर तपस्वी के पास लंका के 3 में से 2 पत्ते हैं! वायव्यास्त्र से एक को उड़ा दें।
@@ -140,3 +139,26 @@ A good start. The card stories will fill in the rest.|अच्छी शुर�
 The journey starts here. Read a few cards and try again.|यात्रा यहीं से शुरू होती है। कुछ पत्ते पढ़ें और फिर कोशिश करें।
 You scored {} out of 10|10 में से आपके अंक: {0}
 Read the cards|पत्ते पढ़ें
+Slow|धीमी
+Normal|सामान्य
+Quick|तेज़
+Menu|मेनू
+History|इतिहास
+Lesson|पाठ
+Round {}|दौर {0}
+Speed of the cards|पत्तों की गति
+Read the rules (opens a new tab)|नियम पढ़ें (नए टैब में खुलेगा)
+Continue in {}|{0} में खेलें
+Leave the lesson|पाठ छोड़ें
+Leave the game (it is saved)|खेल छोड़ें (यह सहेजा गया है)
+{} to draw|{0} पत्ते बाकी
+{} discarded|{0} फेंके हुए
+The last card played will appear here.|पिछला चला हुआ पत्ता यहाँ दिखेगा।
+Played since your last turn|आपकी पिछली बारी के बाद चले पत्ते
+new|नया
+{}'s turn|{0} की बारी
+You stole {} from {}.|आपने {1} से {0} चुराया।
+{} stole {} from you.|{0} ने आपसे {1} चुराया।
+You have a game in progress|आपका एक खेल अधूरा है
+Continue|जारी रखें
+Your turn! Tap a card to play it. Plays left: {}.|आपकी बारी! पत्ता चलाने के लिए उसे छुएँ। बची चालें: {0}।

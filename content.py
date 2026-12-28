@@ -103,7 +103,7 @@ PW=[
 RL=[
 ("akshaya-tunira","Akshaya Tunira","Any family except Vahanas","Aranya Kanda","Akshaya means that which never runs out, and a tunira is a quiver. When Rama visits Agastya in the forest, the sage gives him a great bow, a sword and two quivers whose arrows never end. In the game it is almost as generous, and works in nearly every family.","w1"),
 ("shiva-dhanush","Shiva Dhanush","Mithila or Ayodhya","Bala Kanda","Shiva's bow was left in the care of Janaka's ancestors. It was so heavy that it had to be pulled in an iron chest on eight wheels by a crowd of men. Rama lifts it, bends it to fix the string, and it breaks with a sound like thunder. It joins Mithila and Ayodhya in the game because it joined them in the story.","w2"),
-("ramas-signet-ring","Rama's Signet Ring","Any family","Kishkindha and Sundara Kanda","Rama gives his ring only to Hanuman, because he feels sure that he is the one who will find Sita. In the Ashoka grove, Sita fears that Hanuman may be Ravana in disguise. When she sees the ring she is as happy as if Rama himself had come.","w3"),
+("ramas-signet-ring","Rama's Signet Ring","Forest Dwellers or Lanka","Kishkindha and Sundara Kanda","Rama gives his ring only to Hanuman, because he feels sure that he is the one who will find Sita. In the Ashoka grove, Sita fears that Hanuman may be Ravana in disguise. When she sees the ring she is as happy as if Rama himself had come.","w3"),
 ("sitas-chudamani","Sita's Chudamani","Mithila or Lanka","Sundara Kanda","The chudamani is a jewel worn in the hair. Sita unties it from the end of her sari and gives it to Hanuman so that Rama will believe him. When Rama holds it he weeps, and remembers that it was given to Sita at their wedding.","w4"),
 ]
 FAM=[ # name,slug,color,target,intro
