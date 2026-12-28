@@ -51,7 +51,7 @@
     const an = x.animate([{ transform: pose(a) }, { transform: pose(b) }], { duration: ms * PACE[pace], easing: "cubic-bezier(.3,.7,.3,1)" });
     try { await an.finished; } catch (e) { /* skipped */ } x.remove(); if (my !== run) await never;
   }
-  function thumb(c) { const t = el("i", { className: "thumb" + (c.kind === "relic" ? " relic" : "") + (c.id === hide ? " away" : ""), title: c.name }); t.dataset.id = c.id; t.style.setProperty("--c", c.color); t.style.backgroundImage = `url("${D.base}img/s/${c.slug}.webp")`; return t; }
+  function thumb(c) { const t = el("i", { className: "thumb" + (c.kind === "relic" ? " relic" : "") + (c.id === hide ? " away" : ""), title: c.name }); t.dataset.id = c.id; t.style.setProperty("--c", c.color); t.style.backgroundImage = `url("${D.base}img/s/${c.slug}.webp")`; t.append(el("b", { textContent: c.name })); return t; }
   function circles(p) {
     const b = el("div", { className: "circ" }), fs = D.families.filter(f => p.circles[f.id] && g.size(p, f.id));
     if (!fs.length) b.append(el("span", { className: "empty", textContent: tt`No characters laid yet` }));
@@ -61,6 +61,7 @@
         el("span", { className: "row" }, ...cs.map(thumb), ...Array.from({ length: gaps }, () => el("i", { className: "thumb gap" }))), el("span", { className: "fam", textContent: f.name }));
       x.setAttribute("aria-label", `${f.name}: ${ok ? tt`complete` : tt`${cs.length} of ${f.need}`}. ${cs.map(c => c.name).join(", ")}`); x.style.setProperty("--c", f.color); b.append(x);
     });
+    b.style.setProperty("--k", fs.length <= 2 ? 1 : fs.length <= 4 ? .84 : .7); // more families, slightly smaller cards
     return b;
   }
   const showCircle = (p, f) => { const o = p.circles[f.id]; const k = el("div", { className: "picks" }, ...o.chars.concat(o.relic || []).map(c => card(c, "div"))); open((d, done) => d.append(el("h2", { textContent: tt`${p.name}: ${f.name}` }), k, btn(tt`Close`, () => done(), true)), true); };
