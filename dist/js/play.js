@@ -115,11 +115,11 @@
     const news = el("p", { className: "news", textContent: note }); news.setAttribute("aria-live", "polite");
     const mid = el("div", { className: "mid" }, el("div", { className: "centre", onclick: e => { if (skip && !e.target.closest("button")) skip(); } }, el("p", { className: "cap", textContent: last ? said(last) : "" }), deck, spot, disc, news));
     if (recent.length && act) mid.append(el("div", { className: "side" }, el("h3", { textContent: tt`Played since your last turn` }), el("div", { className: "recent" }, ...recent.slice(-10).map(r => { const x = el("button", { type: "button", onclick: () => showCards(said(r), [r.c]) }, thumb(Object.assign({}, r.c, { id: "r" })), el("span", { textContent: r.p.name })); x.setAttribute("aria-label", said(r)); return x; }))));
-    root.classList.toggle("many", others.length > 3); const parts = [bar, side("left"), side("top"), side("right"), mid];
+    root.classList.toggle("many", others.length > 3); root.dataset.foes = others.length; const parts = [bar, side("left"), side("top"), side("right"), mid];
     if (step) { const k = el("div", { className: "coach" }, el("b", { textContent: tt`Step ${teach.i + 1} of ${teach.steps.length}` }), el("p", { textContent: step[1] })); k.setAttribute("aria-live", "polite"); parts.push(k); }
     if (me) {
       const my = act && act.p === me, mine = el("div", { className: "mine" + (me === cur ? " turn" : "") }, el("div", { className: "who" }, el("b", { textContent: me.name }), el("span", { textContent: tt`${g.score(me)} of 3 circles complete` })), circles(me), tags(me)); mine.dataset.p = me.i;
-      const st = el("div", { className: "status" }, el("p", { textContent: my ? tt`Your turn! Tap a card to play it. Plays left: ${act.left}.` : g.over ? tt`${g.over.name} won in ${g.round} rounds.` : tt`${cur.name} is playing.` }));
+      const st = el("div", { className: "status" }, el("p", { textContent: my ? tt`Your turn! Tap a card to play it. Plays left: ${act.left}.`.replace(/ ([^.!।]+[.।])$/, (_, m) => " " + m.replace(/ /g, "\u00a0")) : g.over ? tt`${g.over.name} won in ${g.round} rounds.` : tt`${cur.name} is playing.` }));
       if (my && !teach) st.append(btn(tt`End my turn`, () => { const a = act; act = null; a.res(null); }, true));
       const fresh = known[me.i], hand = el("div", { className: "hand" }, ...me.hand.slice().sort((a, b) => (a.kind + (a.family || "") + a.name).localeCompare(b.kind + (b.family || "") + b.name)).map(c => {
         const x = card(c), w = my ? why(me, c) : ""; x.dataset.id = c.id; if (my && w) x.classList.add("no"); if (step && c.slug === step[0]) x.classList.add("glow");

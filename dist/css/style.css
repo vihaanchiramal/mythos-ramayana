@@ -173,3 +173,21 @@ form.fb{max-width:42rem;display:grid;gap:1.6rem}.fb fieldset{border:0;padding:0;
 @media (max-width:900px) and (orientation:portrait){.game:has(.coach) .spot{width:5.6rem}.game:has(.coach) .spot>p{font-size:.76rem;line-height:1.15;padding:.2rem}.game:has(.coach) .side{display:none}.game:has(.coach) .pile,.game:has(.coach) .back{--t:2.9rem}.game:has(.coach) .back{width:2.9rem}.coach{padding:.7rem 1rem}.coach p{line-height:1.4}}
 @media (max-width:900px) and (min-width:600px) and (max-height:1000px) and (orientation:portrait){.spot{width:9rem}}
 @media (max-width:599px) and (max-height:790px){.bar{order:-2}.coach{order:-1;padding:.5rem .8rem}}
+.stack .row{justify-content:center}
+/* upright phones and tablets: every player's cards stay in view, two players side by side when there are several */
+@media (max-width:900px) and (orientation:portrait),(max-width:639px){
+.ingame .game{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto;align-content:space-between;gap:.35rem}.seats{display:contents}.game>:not(.seats){grid-column:1/-1}.you{align-self:end}
+.ingame .foe,.ingame .many .foe{padding:.05rem .5rem .35rem}.ingame .foe .circ{display:flex;margin-top:0;gap:.25rem .3rem;--t:2.3rem}.ingame .foe .pills{display:none}.ingame .foe .who{min-height:1.9rem}.foe .empty{line-height:1.6rem;font-size:.92rem}.ingame .foe .who b{overflow:hidden;text-overflow:ellipsis}
+[data-foes="1"] .foe,[data-foes="3"] .at-right .foe,[data-foes="5"] .at-right .foe{grid-column:1/-1}
+.game:not([data-foes="1"]) .foe .circ .thumb{--w:1.36rem;border-width:1.5px}.game:not([data-foes="1"]) .foe .stack .row{gap:.1rem;padding:.12rem}.game:not([data-foes="1"]) .foe .fam{font-size:.72rem;letter-spacing:-.01em}.many .foe .fam{display:none}}
+@media (min-width:600px) and (max-width:900px) and (orientation:portrait){.ingame .foe .circ{--t:3.4rem}.game:not([data-foes="1"]) .foe .circ .thumb{--w:2.3rem}.game:not([data-foes="1"]) .foe .fam{display:block;font-size:.9rem}}
+@media (max-width:599px){
+.game:not([data-foes="1"]) .foe .thumb.gap{width:.5rem}
+:is([data-foes="3"],.many) .foe .fam{display:none!important}:is([data-foes="3"],.many) .foe .circ{gap:.3rem}:is([data-foes="3"],.many) .foe .tag{font-size:.82rem;line-height:1.2;margin:0;padding:0}
+.ingame :is([data-foes="3"],.many).game,.ingame .game:is([data-foes="3"],.many){gap:.25rem}.game:is([data-foes="3"],.many) .foe .who{min-height:1.6rem}
+.game:is([data-foes="3"],.many) .mid{gap:0}.game:is([data-foes="3"],.many) .side{display:none}.game:is([data-foes="3"],.many) .cap{font-size:1rem;min-height:1.3rem}.game:is([data-foes="3"],.many) .news:empty{display:none}
+.game:is([data-foes="3"],.many) .mine .circ:has(>:nth-child(4)) .thumb{--w:1.55rem}.game:is([data-foes="3"],.many) .mine .circ:has(>:nth-child(4)) .thumb.gap{width:.9rem}}
+@media (max-width:599px) and (max-height:900px){.game:is([data-foes="3"],.many) .spot{width:4.1rem;aspect-ratio:11/12}.game:is([data-foes="3"],.many) .spot .card{aspect-ratio:11/12}.game:is([data-foes="3"],.many) .spot .line{display:none}.game:is([data-foes="3"],.many) :is(.pile,.back){--t:2.2rem}.game:is([data-foes="3"],.many) .back{width:2.2rem}.game:is([data-foes="3"],.many) .pile{gap:.1rem;font-size:.86rem}}
+@media (min-width:600px) and (max-width:900px) and (orientation:portrait){.many .spot{width:8rem}.many .side{display:none}}
+@media (min-width:600px) and (max-width:900px) and (orientation:portrait){[data-foes="3"] .spot{width:12rem}.many.game .spot{width:5.6rem}.many .spot .line{display:none}.many .spot,.many .spot .card{aspect-ratio:11/12}.many :is(.pile,.back){--t:3rem}.many .back{width:3rem}.many.game .foe .fam{display:none}.many .mine .circ{--t:2.9rem}}
+@media (max-width:599px){.bar{order:-2}.coach{order:-1;padding:.5rem .8rem}}
