@@ -15,7 +15,7 @@ try:
             if k-seen>6 and g.locator('.status .btn').count() and not g.locator('dialog').count():
                 before=g.evaluate("[mythosGame.round,mythosGame.players[0].hand.map(c=>c.id).join()]")
                 if jumps%2: g.goto(B+('hi/' if jumps%4==1 else '')+'play.html?fast')
-                else: g.click('.bar .btn:last-child');g.click('dialog .opts button')
+                else: g.click('.bar .btn:last-child');g.locator('dialog .opts button').last.click()
                 g.click('.resume .btn');g.wait_for_timeout(50);jumps+=1;seen=k
                 assert before==g.evaluate("[mythosGame.round,mythosGame.players[0].hand.map(c=>c.id).join()]"),'changed on resume'
                 assert g.evaluate(COUNT)==102,g.evaluate(COUNT)
@@ -26,6 +26,6 @@ try:
     # leave while the computer is moving, at normal speed
     g=b.new_page();g.on('pageerror',lambda e:er.append(str(e)));g.goto(B+'play.html');g.click('.setup .acts .btn:first-child');g.wait_for_timeout(900)
     if g.locator('.status .btn').count(): g.click('.status .btn')
-    g.wait_for_timeout(500);g.click('.bar .btn:last-child');g.click('dialog .speeds button:last-child');g.click('dialog .opts button');g.wait_for_timeout(3000);print('left game, still on set-up:',g.locator('.setup h1').count()==1,'speed',g.evaluate("localStorage.getItem('mythos-pace')"))
+    g.wait_for_timeout(500);g.click('.bar .btn:last-child');g.click('dialog .speeds button:last-child');g.locator('dialog .opts button').last.click();g.wait_for_timeout(3000);print('left game, still on set-up:',g.locator('.setup h1').count()==1,'speed',g.evaluate("localStorage.getItem('mythos-pace')"))
     print('errors',er)
 finally: sv.kill()

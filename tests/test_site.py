@@ -46,7 +46,7 @@ try:
     for f in glob.glob('dist/**/*.html',recursive=True):
       s=open(f).read();ids=set(re.findall(r'id="([^"]+)"',s))
       for u in re.findall(r'(?:href|src|action)="([^"]+)"',s):
-        if u.startswith('http'): continue
+        if u.startswith(('http','mailto:')): continue
         q,_,h=u.partition('#');q=q.split('?')[0]
         if not q: 
           if h and h not in ids: bad.add((f,u))

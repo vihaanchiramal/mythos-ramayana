@@ -162,3 +162,15 @@ You stole {} from {}.|आपने {1} से {0} चुराया।
 You have a game in progress|आपका एक खेल अधूरा है
 Continue|जारी रखें
 Your turn! Tap a card to play it. Plays left: {}.|आपकी बारी! पत्ता चलाने के लिए उसे छुएँ। बची चालें: {0}।
+Tap a card to see what it does.|पत्ता क्या करता है, यह देखने के लिए उसे दबाएँ।
+{}'s table|{0} की मेज़
+{}: {} in hand, {} of 3 circles. See the table.|{0}: हाथ में {1}, 3 में से {2} चक्र। मेज़ देखें।
+{} cards|{0} पत्ते
+The four rule cards|चार नियम पत्ते
+Back to the game|खेल पर लौटें
+Music on|संगीत चालू
+Music off|संगीत बंद
+Sounds on|ध्वनि चालू
+Sounds off|ध्वनि बंद
+Rules|नियम
+1 card|1 पत्ता

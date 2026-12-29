@@ -1,5 +1,5 @@
 (function () {
-  const D = MYTHOS_DATA, { Game } = Mythos, root = document.getElementById("game"), FAM = Object.fromEntries(D.families.map(f => [f.id, f]));
+  const D = MYTHOS_DATA, SND = window.MythosSound, { Game } = Mythos, root = document.getElementById("game"), FAM = Object.fromEntries(D.families.map(f => [f.id, f]));
   const fast = /[?&]fast/.test(location.search);
   const el = (t, p, ...k) => { const x = Object.assign(document.createElement(t), p || {}); x.append(...k.filter(y => y != null)); return x; };
   let teach = null, g, view = null, act = null, logs, dlg, run = 0;
@@ -41,11 +41,11 @@
   let last = null, note = "", hide = null, shine = null, recent = [], known = {}, shown = new Set();
   const never = new Promise(() => {});
   function wait(ms) { const my = run; return new Promise(r => { const go = () => { clearTimeout(t); if (skip === go) skip = null; if (my === run) r(); }; const t = setTimeout(go, fast ? 0 : ms * PACE[pace]); skip = go; }); }
-  const rect = q => { const e = typeof q === "string" ? root.querySelector(q) : q; return e ? e.getBoundingClientRect() : null; };
-  const at = id => rect(`[data-id="${id}"]`), seat = p => rect(`[data-p="${p.i}"] .backs`) || rect(".hand") || rect(`[data-p="${p.i}"]`);
+  const rect = q => { const e = typeof q === "string" ? root.querySelector(q) : q, b = e && e.getBoundingClientRect(); return b && b.width ? b : null; }; // nothing for hidden parts
+  const at = id => rect(`[data-id="${id}"]`), seat = p => rect(`[data-p="${p.i}"] .backs`) || (p === view && rect(".hand")) || rect(`[data-p="${p.i}"]`);
   const back = () => el("div", { className: "back" });
   async function fly(x, a, b, ms) { // slides a card from one place to another
-    if (fast || calm || !a || !b || !b.width) return; const my = run, w = 116; // drawn at one size, then scaled, so it stays readable
+    if (fast || calm || !a || !b) return; const my = run, w = 116; // drawn at one size, then scaled, so it stays readable
     x.classList.add("fly"); x.style.width = w + "px"; document.body.append(x); const h = x.offsetHeight;
     const pose = r => `translate(${r.left + r.width / 2 - w / 2}px,${r.top + r.height / 2 - h / 2}px) scale(${Math.min(1.25, Math.max(.3, Math.min(r.width, 150) / w))})`;
     const an = x.animate([{ transform: pose(a) }, { transform: pose(b) }], { duration: ms * PACE[pace], easing: "cubic-bezier(.3,.7,.3,1)" });
@@ -61,18 +61,35 @@
         el("span", { className: "row" }, ...cs.map(thumb), ...Array.from({ length: gaps }, () => el("i", { className: "thumb gap" }))), el("span", { className: "fam", textContent: f.name }));
       x.setAttribute("aria-label", `${f.name}: ${ok ? tt`complete` : tt`${cs.length} of ${f.need}`}. ${cs.map(c => c.name).join(", ")}`); x.style.setProperty("--c", f.color); b.append(x);
     });
-    b.style.setProperty("--k", fs.length <= 2 ? 1 : fs.length <= 4 ? .84 : .7); // more families, slightly smaller cards
+    b.style.setProperty("--k", fs.length <= 2 ? 1 : fs.length <= 3 ? .86 : fs.length <= 5 ? .72 : .6); // more families, slightly smaller cards
     return b;
   }
-  const showCircle = (p, f) => { const o = p.circles[f.id]; const k = el("div", { className: "picks" }, ...o.chars.concat(o.relic || []).map(c => card(c, "div"))); open((d, done) => d.append(el("h2", { textContent: tt`${p.name}: ${f.name}` }), k, btn(tt`Close`, () => done(), true)), true); };
-  const showCards = (t, cs, none) => open((d, done) => d.append(el("h2", { textContent: t }), cs.length ? el("div", { className: "picks" }, ...cs.map(c => card(c, "div"))) : el("p", { textContent: none }), btn(tt`Close`, () => done(), true)), true);
+  // the full rule of the card that was tapped last, so that nobody has to choose blindly
+  const about = c => c.kind === "char" ? [el("b", { textContent: `${c.name}, ${FAM[c.family].name}` }), el("p", { textContent: tt`${c.title}. Known for: ${c.known}` })] : [el("b", { textContent: `${c.name}, ${c.type}` }), el("p", { textContent: c.rule })];
+  const tell = () => { const x = el("div", { className: "tell-me" }, el("p", { className: "hint", textContent: tt`Tap a card to see what it does.` })); x.setAttribute("aria-live", "polite"); return x; };
+  function look2(cs) { const box = tell(), pk = el("div", { className: "picks" }, ...cs.map(c => { const x = card(c); x.onclick = () => { pk.querySelectorAll(".seen").forEach(y => y.classList.remove("seen")); x.classList.add("seen"); box.replaceChildren(...about(c)); }; return x; })); if (cs.length === 1) box.replaceChildren(...about(cs[0])); return [pk, box]; }
+  const foot = (...k) => el("div", { className: "dfoot" }, ...k);
+  const showCircle = (p, f) => { const o = p.circles[f.id], [pk, box] = look2(o.chars.concat(o.relic || [])); open((d, done) => d.append(el("h2", { textContent: tt`${p.name}: ${f.name}` }), pk, foot(box, btn(tt`Close`, () => done(), true))), true); };
+  const showCards = (h, cs, none) => { const [pk, box] = look2(cs); open((d, done) => d.append(el("h2", { textContent: h }), cs.length ? pk : el("p", { textContent: none }), foot(cs.length ? box : null, btn(tt`Close`, () => done(), true))), true); };
+  const showPlayer = p => { const fs = D.families.filter(f => p.circles[f.id] && g.size(p, f.id)), box = tell(); open((d, done) => {
+    d.append(el("h2", { textContent: tt`${p.name}'s table` }), el("p", { textContent: tt`${p.hand.length} in hand, ${g.score(p)} of 3 circles` }), ...(tags(p) ? [tags(p)] : []));
+    if (!fs.length) d.append(el("p", { textContent: tt`No characters laid yet` }));
+    fs.forEach(f => { const o = p.circles[f.id], cs = o.chars.concat(o.relic || []); d.append(el("h3", { textContent: `${f.name}: ${g.done(p, f.id) ? tt`complete` : tt`${cs.length} of ${f.need}`}` }), el("div", { className: "picks" }, ...cs.map(c => { const x = card(c); x.onclick = () => { d.querySelectorAll(".seen").forEach(y => y.classList.remove("seen")); x.classList.add("seen"); box.replaceChildren(...about(c)); }; return x; }))); });
+    d.append(foot(fs.length ? box : null, btn(tt`Close`, () => done(), true))); }, true); };
+  const showRules = () => open((d, done) => { d.classList.add("rulebox"); d.append(el("h2", { textContent: tt`The four rule cards` }), el("div", { className: "rulecards", tabIndex: 0 }, ...D.ruleCards.map(c => el("section", { className: "rulecard" }, el("h3", { textContent: c.t }), el("p", { className: "sub", textContent: c.s }), el("div", { innerHTML: c.h })))), foot(btn(tt`Back to the game`, () => done()))); }, true);
+  const ICON = { music: '<path d="M9 18V5l11-2v12.500"/><circle cx="6.500" cy="18" r="2.600"/><circle cx="17.500" cy="15.500" r="2.600"/>', sound: '<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z"/><path d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>' };
+  function flip(k) { // music and sounds each have their own switch
+    const b = el("button", { type: "button", className: "flip " + k, innerHTML: `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}<path class="off" d="M3.500 3.500l17 17"/></svg>` }), t = el("span"); b.append(t);
+    const say = () => { const v = SND.on[k]; b.setAttribute("aria-pressed", v); t.textContent = k === "music" ? (v ? tt`Music on` : tt`Music off`) : (v ? tt`Sounds on` : tt`Sounds off`); }; say();
+    b.onclick = () => { SND.flip(k); say(); }; return b;
+  }
   const showLog = () => open((d, done) => { const l = logBox(); d.append(el("h2", { textContent: tt`What has happened` }), l, btn(tt`Close`, () => done(), true)); requestAnimationFrame(() => l.scrollTop = l.scrollHeight); }, true);
   const logBox = () => el("div", { className: "log", tabIndex: 0 }, ...logs.slice(-80).map(t => el("p", { textContent: t })));
   async function menu() {
     const r = await open((d, done) => {
       const sp = el("div", { className: "speeds" }, ...[["slow", tt`Slow`], ["normal", tt`Normal`], ["quick", tt`Quick`]].map(([k, t]) => { const x = btn(t, () => { pace = k; store.set("mythos-pace", k); sp.querySelectorAll("button").forEach(y => y.setAttribute("aria-pressed", y === x)); }, true); x.setAttribute("aria-pressed", k === pace); return x; }));
       const lang = document.querySelector(".lang");
-      d.append(el("h2", { textContent: tt`Menu` }), el("h3", { textContent: tt`Speed of the cards` }), sp, el("div", { className: "opts" }, el("a", { className: "btn quiet", href: "rules.html", target: "_blank", rel: "noopener", textContent: tt`Read the rules (opens a new tab)` }), lang && !teach ? el("a", { className: "btn quiet", href: lang.href, textContent: tt`Continue in ${lang.textContent.trim()}` }) : null, btn(teach ? tt`Leave the lesson` : tt`Leave the game (it is saved)`, () => done(1), true)), btn(tt`Go back`, () => done()));
+      d.append(el("h2", { textContent: tt`Menu` }), el("h3", { textContent: tt`Speed of the cards` }), sp, el("div", { className: "opts" }, btn(tt`History`, () => { done(); showLog(); }, true), el("a", { className: "btn quiet", href: "rules.html", target: "_blank", rel: "noopener", textContent: tt`Read the rules (opens a new tab)` }), lang && !teach ? el("a", { className: "btn quiet", href: lang.href, textContent: tt`Continue in ${lang.textContent.trim()}` }) : null, btn(teach ? tt`Leave the lesson` : tt`Leave the game (it is saved)`, () => done(1), true)), btn(tt`Go back`, () => done()));
     }, true);
     if (r) setup();
   }
@@ -82,18 +99,23 @@
     if (!g) return;
     const slid = root.querySelector(".hand") ? root.querySelector(".hand").scrollLeft : 0;
     const step = teach && act ? teach.steps[teach.i] : null, cur = g.players[g.cur], me = view || (humans().length === 1 ? humans()[0] : null);
-    const bar = el("div", { className: "bar" }, el("a", { href: "index.html", className: "logo", textContent: "MYTHOS" }), el("span", { textContent: teach ? tt`Lesson` : tt`Round ${g.round}` }), btn(tt`History`, showLog, true), btn(tt`Menu`, menu, true));
-    const foes = el("div", { className: "foes" + (g.players.length - (me ? 1 : 0) > 2 ? " many" : "") }, ...g.players.filter(p => p !== me).map(p => { const x = el("div", { className: "foe" + (p === cur ? " turn" : "") }, el("div", { className: "who" }, el("b", { textContent: p.name }), el("span", { className: "backs" }, ...p.hand.slice(0, 9).map(() => el("i"))), el("span", { textContent: tt`${p.hand.length} in hand, ${g.score(p)} of 3 circles` })), circles(p), tags(p)); x.dataset.p = p.i; return x; }));
+    const bar = el("div", { className: "bar" }, el("a", { href: "index.html", className: "logo", textContent: "MYTHOS" }), el("span", { textContent: teach ? tt`Lesson` : tt`Round ${g.round}` }), btn(tt`Rules`, showRules, true), flip("music"), flip("sound"), btn(tt`Menu`, menu, true));
+    const at0 = me ? g.players.indexOf(me) : g.players.length - 1, others = g.players.map((_, i) => g.players[(at0 + 1 + i) % g.players.length]).filter(p => p !== me); // clockwise: left, top, right
+    const place = i => others.length === 1 ? "top" : i === 0 ? "left" : i === others.length - 1 ? "right" : "top";
+    const foe = (p, i) => {
+      const n = p.hand.length, who = el("button", { type: "button", className: "who", onclick: () => showPlayer(p) }, el("b", { textContent: p.name }), el("span", { className: "backs" }, ...p.hand.slice(0, 9).map(() => el("i"))), el("span", { className: "long", textContent: tt`${n} in hand, ${g.score(p)} of 3 circles` }), el("span", { className: "pills" }, ...D.families.filter(f => p.circles[f.id] && g.size(p, f.id)).map(f => { const x = el("i", { className: g.done(p, f.id) ? "full" : "", title: f.name }); x.style.setProperty("--c", f.color); x.style.setProperty("--p", Math.min(100, g.size(p, f.id) / f.need * 100) + "%"); return x; })), el("span", { className: "short", textContent: n === 1 ? tt`1 card` : tt`${n} cards` }));
+      who.setAttribute("aria-label", tt`${p.name}: ${n} in hand, ${g.score(p)} of 3 circles. See the table.`);
+      const x = el("div", { className: "foe" + (p === cur ? " turn" : "") }, who, circles(p), tags(p)); x.dataset.p = p.i; return x;
+    };
+    const side = w => el("div", { className: "seats at-" + w }, ...others.filter((_, i) => place(i) === w).map(foe));
     const top = g.discard[g.discard.length - 1];
     const deck = el("div", { className: "pile deck" }, back(), el("span", { textContent: tt`${g.deck.length} to draw` }));
     const disc = el("button", { type: "button", className: "pile disc", onclick: () => showCards(tt`Discard pile`, g.discard.slice().reverse(), tt`Nothing has been discarded yet.`) }, top ? thumb(top) : el("i", { className: "thumb gap" }), el("span", { textContent: tt`${g.discard.length} discarded` }));
     const spot = el("div", { className: "spot" }, last ? card(last.c, "div") : el("p", { textContent: tt`The last card played will appear here.` }));
     const news = el("p", { className: "news", textContent: note }); news.setAttribute("aria-live", "polite");
     const mid = el("div", { className: "mid" }, el("div", { className: "centre", onclick: e => { if (skip && !e.target.closest("button")) skip(); } }, el("p", { className: "cap", textContent: last ? said(last) : "" }), deck, spot, disc, news));
-    const lg = el("div", { className: "side" });
-    if (recent.length && act) lg.append(el("h3", { textContent: tt`Played since your last turn` }), el("div", { className: "recent" }, ...recent.slice(-10).map(r => { const x = el("button", { type: "button", onclick: () => showCards(said(r), [r.c]) }, thumb(Object.assign({}, r.c, { id: "r" })), el("span", { textContent: r.p.name })); x.setAttribute("aria-label", said(r)); return x; })));
-    const lb = logBox(); lb.setAttribute("aria-label", tt`What has happened`); lg.append(lb); mid.append(lg);
-    const parts = [bar, foes, mid];
+    if (recent.length && act) mid.append(el("div", { className: "side" }, el("h3", { textContent: tt`Played since your last turn` }), el("div", { className: "recent" }, ...recent.slice(-10).map(r => { const x = el("button", { type: "button", onclick: () => showCards(said(r), [r.c]) }, thumb(Object.assign({}, r.c, { id: "r" })), el("span", { textContent: r.p.name })); x.setAttribute("aria-label", said(r)); return x; }))));
+    root.classList.toggle("many", others.length > 3); const parts = [bar, side("left"), side("top"), side("right"), mid];
     if (step) { const k = el("div", { className: "coach" }, el("b", { textContent: tt`Step ${teach.i + 1} of ${teach.steps.length}` }), el("p", { textContent: step[1] })); k.setAttribute("aria-live", "polite"); parts.push(k); }
     if (me) {
       const my = act && act.p === me, mine = el("div", { className: "mine" + (me === cur ? " turn" : "") }, el("div", { className: "who" }, el("b", { textContent: me.name }), el("span", { textContent: tt`${g.score(me)} of 3 circles complete` })), circles(me), tags(me)); mine.dataset.p = me.i;
@@ -104,9 +126,9 @@
         if (fresh && !fresh.has(c.id)) { x.append(el("em", { className: "new", textContent: tt`new` })); if (!shown.has(c.id)) { shown.add(c.id); x.classList.add("deal"); } }
         x.onclick = () => inspect(me, c); return x;
       }));
-      parts.push(mine, el("div", { className: "dock" }, st, hand));
-    } else parts.push(el("div", { className: "dock" }, el("div", { className: "wait" }, el("p", { textContent: tt`${cur.name} is playing.` }))));
-    root.replaceChildren(...parts); lb.scrollTop = lb.scrollHeight;
+      parts.push(el("div", { className: "you" }, mine, el("div", { className: "dock" }, st, hand)));
+    } else parts.push(el("div", { className: "you" }, el("div", { className: "dock" }, el("div", { className: "wait" }, el("p", { textContent: tt`${cur.name} is playing.` })))));
+    root.replaceChildren(...parts);
     const h = root.querySelector(".hand"), glow = h && h.querySelector(".glow"); if (h) { h.scrollLeft = slid; if (glow) h.scrollLeft = glow.offsetLeft - h.offsetLeft - 60; }
   }
   const look = p => { const e = root.querySelector(`[data-p="${p.i}"]`); if (e && !fast) e.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" }); return e; };
@@ -155,13 +177,14 @@
     if (r.t === "target") out = await open((d, done) => { d.append(el("h2", { textContent: r.gift ? tt`Who draws 1 card?` : tt`${r.card.name}: choose an opponent` }), el("div", { className: "opts" }, ...r.options.map(i => btn(tt`${g.players[i].name} (${g.players[i].hand.length} in hand, ${g.score(g.players[i])} of 3 circles)`, () => done(i))))); if (!r.gift) d.append(btn(tt`Go back`, () => done(null), true)); }, !r.gift);
     else if (r.t === "family") out = await open((d, done) => d.append(el("h2", { textContent: tt`Where should ${r.card.name} go?` }), el("div", { className: "opts" }, ...r.options.map(f => btn(tt`${FAM[f].name} (${g.size(p, f)} of ${FAM[f].need})`, () => done(f)))), btn(tt`Go back`, () => done(null), true)), true);
     else out = await open((d, done) => {
-      const sel = new Set(), ok = btn(tt`Confirm`, () => done([...sel])); ok.disabled = true;
+      const box = tell(), sel = new Set(), ok = btn(tt`Confirm`, () => done([...sel])); ok.disabled = true;
       if (r.options.length === 1 && r.max === 1) requestAnimationFrame(() => pk.firstChild.click()); // nothing to choose between
-      const pk = el("div", { className: "picks" }, ...r.options.map(c => { const x = card(c); x.setAttribute("aria-pressed", "false"); x.onclick = () => { if (sel.has(c.id)) { sel.delete(c.id); x.setAttribute("aria-pressed", "false"); } else { if (sel.size >= r.max) { if (r.max > 1) return; sel.clear(); pk.querySelectorAll("[aria-pressed=true]").forEach(y => y.setAttribute("aria-pressed", "false")); } sel.add(c.id); x.setAttribute("aria-pressed", "true"); } ok.disabled = sel.size < r.min; ok.textContent = r.max > 1 ? tt`Confirm (${sel.size} chosen)` : tt`Confirm`; }; return x; }));
-      const a = el("p", { className: "acts" }, ok); if (r.cancel) a.append(btn(tt`Go back`, () => done(null), true)); d.append(el("h2", { textContent: r.title }), pk, a); }, r.cancel);
+      const pk = el("div", { className: "picks" }, ...r.options.map(c => { const x = card(c); x.setAttribute("aria-pressed", "false"); x.onclick = () => { box.replaceChildren(...about(c)); if (sel.has(c.id)) { sel.delete(c.id); x.setAttribute("aria-pressed", "false"); } else { if (sel.size >= r.max) { if (r.max > 1) return; sel.clear(); pk.querySelectorAll("[aria-pressed=true]").forEach(y => y.setAttribute("aria-pressed", "false")); } sel.add(c.id); x.setAttribute("aria-pressed", "true"); } ok.disabled = sel.size < r.min; ok.textContent = r.max > 1 ? tt`Confirm (${sel.size} chosen)` : tt`Confirm`; }; return x; }));
+      const a = el("p", { className: "acts" }, ok); if (r.cancel) a.append(btn(tt`Go back`, () => done(null), true)); d.append(el("h2", { textContent: r.title }), pk, foot(box, a)); }, r.cancel);
     await giveBack(back); return out;
   }
   async function giveBack(p) { const c = g.players[g.cur]; if (humans().length > 1 && view !== p) { if (!c.ai && p === c) await passTo(c); else { view = null; draw(); } } }
+  const hear = c => { if (!fast && (c.tid === "astra" || c.tid === "shastra")) SND.play("astra"); };
   async function event(e) {
     if (e.type === "log") { logs.push(e.text); return; }
     const p = e.player, slow = p.ai ? 1 : .55;
@@ -171,14 +194,14 @@
     }
     if (e.type === "end") { if (!p.ai) { recent = []; } known[p.i] = new Set(p.hand.map(c => c.id)); note = ""; draw(); return; }
     if (e.type === "power") {
-      const a = at(e.card.id) || seat(p); last = { c: e.card, p, t: e.target }; if (p !== view) recent.push(last); note = ""; look(e.target || p); draw();
+      const a = at(e.card.id) || seat(p); last = { c: e.card, p, t: e.target }; if (p !== view) recent.push(last); note = ""; look(e.target || p); draw(); hear(e.card);
       const s = root.querySelector(".spot"), x = s.firstChild; if (!fast && !calm) x.style.visibility = "hidden"; await fly(card(e.card, "div"), a, rect(s), 420); x.style.visibility = "";
       if (e.target) { const v = root.querySelector(`[data-p="${e.target.i}"]`); if (v) v.classList.add("aim"); } await wait(1300 * slow); return;
     }
     if (e.type === "lay") {
       const a = p.ai ? null : at(e.card.id); last = { c: e.card, p }; if (p !== view) recent.push(last); note = ""; hide = fast ? null : e.card.id; draw(); look(p);
       if (p.ai) { root.querySelector(".spot").classList.add("pop"); await wait(800); }
-      const slot = root.querySelector(`.circ [data-id="${e.card.id}"]`); hide = null; await fly(card(e.card, "div"), a || rect(".spot"), rect(slot), 480); draw(); if (p.ai) await wait(250); return;
+      const slot = root.querySelector(`.circ [data-id="${e.card.id}"]`); hide = null; await fly(card(e.card, "div"), a || rect(".spot"), rect(slot) || rect(`[data-p="${p.i}"] .pills`), 480); draw(); if (p.ai) await wait(250); return;
     }
     if (e.type === "lose") {
       const src = e.cards.map(c => at(c.id) || seat(p)), names = e.cards.map(c => c.name).join(", "), solo = humans().length === 1, sees = e.how !== "steal" || (solo && (!p.ai || !e.by.ai));
@@ -186,12 +209,22 @@
       draw(); const v = look(p); if (v) v.classList.add("hit"); const to = e.how === "steal" ? seat(e.by) : rect(".disc .thumb");
       await Promise.all(e.cards.map((c, i) => fly(sees ? card(c, "div") : back(), src[i], to, 650))); await wait(1100 * (e.how === "limit" ? .5 : 1)); return;
     }
-    if (e.type === "cancel") { last = { c: e.by, p }; if (p !== view) recent.push(last); note = e.took ? tt`${p.name} used Pratiharataram and took ${e.card.name}.` : tt`${p.name} used ${e.by.name} and cancelled ${e.card.name}.`; draw(); root.querySelector(".spot").classList.add("pop"); await wait(1500); return; }
-    if (e.type === "circle") { shine = { p, f: e.family }; note = tt`${p.name} completed the ${FAM[e.family].name} circle!`; draw(); look(p); await wait(1100); shine = null; return; }
+    if (e.type === "cancel") { hear(e.by); last = { c: e.by, p }; if (p !== view) recent.push(last); note = e.took ? tt`${p.name} used Pratiharataram and took ${e.card.name}.` : tt`${p.name} used ${e.by.name} and cancelled ${e.card.name}.`; draw(); root.querySelector(".spot").classList.add("pop"); await wait(1500); return; }
+    if (e.type === "circle") { if (!fast) SND.play("circle"); shine = { p, f: e.family }; note = tt`${p.name} completed the ${FAM[e.family].name} circle!`; draw(); look(p); await wait(1100); shine = null; return; }
     if (e.type === "played") { if (teach && !p.ai) teach.i++; save(e.left); draw(); return; }
     act = null; store.set("mythos-game", teach ? store.get("mythos-game") : null); draw();
-    if (e.type === "win" && teach) { const r = await open((d, done) => d.append(el("h2", { textContent: tt`You won your first game!` }), el("p", { textContent: tt`You have laid characters, used a Divine Relic, stopped an attack, made one of your own and completed 3 Story Circles. One more rule for real games: if you end your turn with more than 7 cards, discard down to 7.` }), el("p", { className: "acts" }, btn(tt`Play a real game`, () => done(1)), btn(tt`Do the lesson again`, () => done(2), true)))); teach = null; r === 1 ? setup() : lesson(); return; }
-    if (e.type === "win") { const r = await open((d, done) => d.append(el("h2", { textContent: tt`${e.player.name} wins!` }), el("p", { textContent: tt`Three Story Circles completed in ${g.round} rounds: ${D.families.filter(f => g.done(e.player, f.id)).map(f => f.name).join(", ")}.` }), el("div", { className: "picks" }, ...D.families.filter(f => g.done(e.player, f.id)).flatMap(f => e.player.circles[f.id].chars.slice(0, 1)).map(c => card(c, "div"))), el("p", { className: "acts" }, btn(tt`Play again`, () => done(1)), btn(tt`Look at the table`, () => done(), true)), el("p", {}, el("a", { href: "feedback.html", textContent: tt`Tell us what you thought of the game` }))), true); if (r) setup(); else root.append(el("p", { className: "acts" }, btn(tt`Play again`, setup))); }
+    if (e.type !== "win") return;
+    const w = e.player, fs = D.families.filter(f => g.done(w, f.id)), was = teach; if (!fast) await wait(500);
+    const clock = fast ? null : await SND.play("win");
+    const r = await open((d, done) => {
+      d.classList.add("victory"); const sky = el("canvas"); sky.setAttribute("aria-hidden", "true");
+      const won = el("div", { className: "won" }, ...fs.map(f => { const o = w.circles[f.id], x = el("div", {}, el("span", { className: "row" }, ...o.chars.concat(o.relic || []).map(thumb)), el("b", { textContent: f.name })); x.style.setProperty("--c", f.color); return x; }));
+      const text = was ? tt`You have laid characters, used a Divine Relic, stopped an attack, made one of your own and completed 3 Story Circles. One more rule for real games: if you end your turn with more than 7 cards, discard down to 7.` : tt`Three Story Circles completed in ${g.round} rounds: ${fs.map(f => f.name).join(", ")}.`;
+      d.append(sky, el("div", { className: "inner" }, el("h2", { textContent: was ? tt`You won your first game!` : tt`${w.name} wins!` }), el("p", { textContent: text }), won, el("p", { className: "acts" }, ...(was ? [btn(tt`Play a real game`, () => done(1)), btn(tt`Do the lesson again`, () => done(2), true)] : [btn(tt`Play again`, () => done(1)), btn(tt`Look at the table`, () => done(), true)])), was ? null : el("p", {}, el("a", { href: "feedback.html", textContent: tt`Tell us what you thought of the game` }))));
+      if (!fast) requestAnimationFrame(() => MythosFire(sky, fs.map(f => f.color), clock));
+    }, !was);
+    SND.stop();
+    if (was) { teach = null; r === 1 ? setup() : lesson(); } else if (r) setup(); else root.append(el("p", { className: "acts" }, btn(tt`Play again`, setup)));
   }
 
   // ---------- set up ----------
@@ -199,10 +232,10 @@
   const hold = my => ({ ask: (p, r) => my === run ? ask(p, r) : never, event: e => my === run ? event(e) : never }); // a game that was left stops here
   function start(game, l, old) {
     g = game; window.mythosGame = g; logs = l; act = null; last = old ? old.last : null; note = ""; hide = shine = null; recent = old ? old.recent : []; known = {}; shown = new Set(); const h = humans(); view = h.length === 1 ? h[0] : null;
-    g.players.forEach(p => known[p.i] = new Set(p.hand.map(c => c.id))); document.body.classList.add("ingame"); draw(); scrollTo(0, 0); g.run(hold(++run));
+    g.players.forEach(p => known[p.i] = new Set(p.hand.map(c => c.id))); document.body.classList.add("ingame"); SND.game(true); SND.ready(); draw(); scrollTo(0, 0); g.run(hold(++run));
   }
   function setup() {
-    run++; g = null; teach = null; document.body.classList.remove("ingame");
+    run++; g = null; teach = null; document.body.classList.remove("ingame"); SND.game(false);
     const old = saved(), keep = old && el("div", { className: "resume" }, el("div", {}, el("b", { textContent: tt`You have a game in progress` }), el("p", { textContent: `${tt`Round ${old.game.round}`}: ${old.game.players.map(p => p.name).join(", ")}` })), btn(tt`Continue`, () => start(old.game, old.logs, old)));
     const nums = el("div", { className: "num" }, ...[2, 3, 4, 5, 6].map(k => { const b = el("button", { type: "button", textContent: k, className: k === n ? "on" : "", onclick: () => { n = k; setup(); } }); b.setAttribute("aria-label", tt`${k} players`); b.setAttribute("aria-pressed", k === n); return b; }));
     const list = seats.slice(0, n).map((s, i) => { const nm = el("input", { value: s.name, maxLength: 14, oninput: e => s.name = e.target.value }); nm.setAttribute("aria-label", tt`Name of player ${i + 1}`); const ty = el("select", { onchange: e => s.ai = e.target.value === "c" }, el("option", { value: "p", textContent: tt`Person` }), el("option", { value: "c", textContent: tt`Computer` })); ty.value = s.ai ? "c" : "p"; ty.setAttribute("aria-label", tt`Player ${i + 1} is a`); return el("div", { className: "seat" }, nm, ty); });

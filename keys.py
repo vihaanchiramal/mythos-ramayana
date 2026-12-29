@@ -1,7 +1,7 @@
 import re
 def keys():
     out={}
-    for f in ('engine','play','quiz'):
+    for f in ('engine','play','quiz','fireworks'):
         s=open(f'static/js/{f}.js').read();i=0
         while True:
             i=s.find('tt`',i)

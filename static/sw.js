@@ -22,7 +22,7 @@ async function saved(url) {
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || !url.href.startsWith(ROOT)) return;
-  const still = /\/(img|fonts)\//.test(url.pathname);
+  const still = /\/(img|fonts|sound)\//.test(url.pathname);
   e.respondWith((async () => {
     const c = await caches.open(CACHE), key = url.origin + url.pathname;
     if (still) { const hit = await c.match(key); if (hit) return hit; }

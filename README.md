@@ -24,14 +24,17 @@ Edit the source files, not the `dist` folder, because `dist` is written again on
 
 | To change | Edit |
 | --- | --- |
-| Card stories and powers, English | `content.py` |
-| Card stories and powers, Hindi | `hi1.py`, `hi2.py` |
+| Card stories, English and Hindi | `stories` (same order and headings in both) |
+| Card names, titles and powers, English | `content.py` |
+| Card names, titles and powers, Hindi | `hi1.py`, `hi2.py` |
 | Game messages, Hindi | `hi_js.txt` |
 | Page text, including "Making of" | `build.py` |
 | Tellings and map stops | `extra.py` |
 | Family tree | `trees.py` |
 | Game rules | `static/js/engine.js` |
 | Colours and layout | `static/style.css` |
+| Music and sounds | `static/sound` |
+| Main web address, for link previews | `site_address.txt` |
 | Pictures | `raw/web` (`name.webp` 900x600, `name-s.webp` 420x280) |
 
 Then build:
@@ -53,7 +56,7 @@ python3 tests/test_app.py     # app install check and offline pages
 
 ## Credits
 
-- Inspired by set-collection games such as Monopoly Deal, and not connected with them.
-- AI tools helped with the simulations, rule checks, Hindi translation and this website.
+- Inspired by common card games.
+- Some help was taken from AI while making this project.
 - Fonts: Abril Fatface, Mukta and Rozha One, under the SIL Open Font License (see `fonts_src`).
 - Map outline: Natural Earth, public domain.

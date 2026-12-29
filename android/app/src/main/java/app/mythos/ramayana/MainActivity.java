@@ -27,7 +27,8 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final Map<String, String> TYPES = Map.of(
         "html", "text/html", "css", "text/css", "js", "text/javascript", "svg", "image/svg+xml",
-        "webp", "image/webp", "png", "image/png", "woff2", "font/woff2", "webmanifest", "application/manifest+json");
+        "webp", "image/webp", "png", "image/png", "woff2", "font/woff2", "webmanifest", "application/manifest+json",
+        "json", "application/json", "mp3", "audio/mpeg");
 
     private WebView web;
     private TextToSpeech voice;

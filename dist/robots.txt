@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vihaanchiramal.github.io/mythos-ramayana/dist/sitemap.xml
