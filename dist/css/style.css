@@ -170,3 +170,6 @@ form.fb{max-width:42rem;display:grid;gap:1.6rem}.fb fieldset{border:0;padding:0;
 @media (max-width:599px) and (max-height:790px){.who b{font-size:.95rem}.who .short{font-size:.85rem}.pills i{width:.95rem}}
 @media (max-width:599px) and (max-height:790px){.game:not(:has(.at-left>*)) .foe{grid-column:1/-1}.spot>p{font-size:.76rem;line-height:1.15;padding:.2rem}}
 .victory .inner>h2{max-width:none}
+@media (max-width:900px) and (orientation:portrait){.game:has(.coach) .spot{width:5.6rem}.game:has(.coach) .spot>p{font-size:.76rem;line-height:1.15;padding:.2rem}.game:has(.coach) .side{display:none}.game:has(.coach) .pile,.game:has(.coach) .back{--t:2.9rem}.game:has(.coach) .back{width:2.9rem}.coach{padding:.7rem 1rem}.coach p{line-height:1.4}}
+@media (max-width:900px) and (min-width:600px) and (max-height:1000px) and (orientation:portrait){.spot{width:9rem}}
+@media (max-width:599px) and (max-height:790px){.bar{order:-2}.coach{order:-1;padding:.5rem .8rem}}

@@ -21,6 +21,6 @@
     x.onclick = () => { d.close(); d.remove(); }; d.oncancel = () => setTimeout(() => d.remove()); d.onclick = e => { if (e.target === d) x.onclick(); };
     d.append(el("div", { className: "seekrow" }, q, x), out); document.body.append(d); d.showModal(); q.focus(); load().catch(() => {});
   }
-  b.onclick = open;
+  b.setAttribute("aria-label", title); b.onclick = open;
   addEventListener("keydown", e => { if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !document.querySelector("dialog[open]") && !document.body.classList.contains("ingame")) { e.preventDefault(); open(); } });
 })();

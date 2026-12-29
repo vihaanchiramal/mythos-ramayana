@@ -80,7 +80,7 @@
   const ICON = { music: '<path d="M9 18V5l11-2v12.500"/><circle cx="6.500" cy="18" r="2.600"/><circle cx="17.500" cy="15.500" r="2.600"/>', sound: '<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z"/><path d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>' };
   function flip(k) { // music and sounds each have their own switch
     const b = el("button", { type: "button", className: "flip " + k, innerHTML: `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}<path class="off" d="M3.500 3.500l17 17"/></svg>` }), t = el("span"); b.append(t);
-    const say = () => { const v = SND.on[k]; b.setAttribute("aria-pressed", v); t.textContent = k === "music" ? (v ? tt`Music on` : tt`Music off`) : (v ? tt`Sounds on` : tt`Sounds off`); }; say();
+    const say = () => { const v = SND.on[k]; b.setAttribute("aria-pressed", v); t.textContent = k === "music" ? (v ? tt`Music on` : tt`Music off`) : (v ? tt`Sounds on` : tt`Sounds off`); b.setAttribute("aria-label", t.textContent); }; say();
     b.onclick = () => { SND.flip(k); say(); }; return b;
   }
   const showLog = () => open((d, done) => { const l = logBox(); d.append(el("h2", { textContent: tt`What has happened` }), l, btn(tt`Close`, () => done(), true)); requestAnimationFrame(() => l.scrollTop = l.scrollHeight); }, true);
